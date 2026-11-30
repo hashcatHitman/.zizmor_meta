@@ -82,6 +82,8 @@ rules:
         "*": hash-pin
   unredacted-secrets:
     disable: false
+  unsafe-checkout:
+    disable: false
   unsound-condition:
     disable: false
   unsound-contains:
