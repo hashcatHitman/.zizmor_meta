@@ -39,10 +39,10 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/rust.yml:55:11
+  --> .github/workflows/rust.yml:55:9
    |
-55 |         - uses: actions/checkout@v7
-   |           ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+55 |       - uses: actions/checkout@v7
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
    = note: this finding has an auto-fix
@@ -56,9 +56,9 @@ warning[excessive-permissions]: overly broad permissions
  3 | | on:
  4 | |   push:
 ...  |
-55 | |         - uses: actions/checkout@v7
-56 | |         - uses: rvben/rumdl@v0
-   | |_______________________________^ default permissions used due to no permissions: block
+55 | |       - uses: actions/checkout@v7
+56 | |       - uses: rvben/rumdl@v0
+   | |_____________________________^ default permissions used due to no permissions: block
    |
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
@@ -106,11 +106,11 @@ warning[excessive-permissions]: overly broad permissions
 36 | |       matrix:
 ...  |
 43 | |           RUST_BACKTRACE: 1
-44 | |         run: cargo test --workspace
-   | |                                   ^
-   | |                                   |
-   | |___________________________________this job
-   |                                     default permissions used due to no permissions: block
+44 | |         run: cargo test
+   | |                       ^
+   | |                       |
+   | |_______________________this job
+   |                         default permissions used due to no permissions: block
    |
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
@@ -137,14 +137,14 @@ warning[excessive-permissions]: overly broad permissions
   --> .github/workflows/rust.yml:52:3
    |
 52 | /   rumdl:
-53 | |       runs-on: ubuntu-latest
-54 | |       steps:
-55 | |         - uses: actions/checkout@v7
-56 | |         - uses: rvben/rumdl@v0
-   | |                               ^
-   | |                               |
-   | |_______________________________this job
-   |                                 default permissions used due to no permissions: block
+53 | |     runs-on: ubuntu-latest
+54 | |     steps:
+55 | |       - uses: actions/checkout@v7
+56 | |       - uses: rvben/rumdl@v0
+   | |                             ^
+   | |                             |
+   | |_____________________________this job
+   |                               default permissions used due to no permissions: block
    |
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
@@ -210,30 +210,30 @@ error[unpinned-uses]: unpinned action reference
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/rust.yml:55:17
+  --> .github/workflows/rust.yml:55:15
    |
-55 |         - uses: actions/checkout@v7
-   |                 ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+55 |       - uses: actions/checkout@v7
+   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/rust.yml:56:17
+  --> .github/workflows/rust.yml:56:15
    |
-56 |         - uses: rvben/rumdl@v0
-   |                 ^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+56 |       - uses: rvben/rumdl@v0
+   |               ^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/website.yml:15:11
+  --> .github/workflows/website.yml:15:9
    |
-15 |         - uses: actions/checkout@v7
-   |           ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+15 |       - uses: actions/checkout@v7
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
    = note: this finding has an auto-fix
@@ -268,14 +268,14 @@ warning[excessive-permissions]: overly broad permissions
   --> .github/workflows/website.yml:12:3
    |
 12 | /   rumdl:
-13 | |       runs-on: ubuntu-latest
-14 | |       steps:
-15 | |         - uses: actions/checkout@v7
-16 | |         - uses: rvben/rumdl@v0
-   | |                              ^
-   | |                              |
-   | |______________________________this job
-   |                                default permissions used due to no permissions: block
+13 | |     runs-on: ubuntu-latest
+14 | |     steps:
+15 | |       - uses: actions/checkout@v7
+16 | |       - uses: rvben/rumdl@v0
+   | |                            ^
+   | |                            |
+   | |____________________________this job
+   |                              default permissions used due to no permissions: block
    |
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
@@ -299,20 +299,20 @@ warning[excessive-permissions]: overly broad permissions
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/website.yml:15:17
+  --> .github/workflows/website.yml:15:15
    |
-15 |         - uses: actions/checkout@v7
-   |                 ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+15 |       - uses: actions/checkout@v7
+   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/website.yml:16:17
+  --> .github/workflows/website.yml:16:15
    |
-16 |         - uses: rvben/rumdl@v0
-   |                 ^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+16 |       - uses: rvben/rumdl@v0
+   |               ^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix

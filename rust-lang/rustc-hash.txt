@@ -1,37 +1,22 @@
-warning[excessive-permissions]: overly broad permissions
-  --> .github/workflows/publish.yml:1:1
-   |
- 1 | / name: Release-plz
- 2 | |
- 3 | | on:
- 4 | |   push:
-...  |
-54 | |         env:
-55 | |           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-   | |____________________________________________________^ default permissions used due to no permissions: block
-   |
-   = note: audit confidence → Medium
-   = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
-
 help[undocumented-permissions]: permissions without explanatory comments
-  --> .github/workflows/publish.yml:16:7
+  --> .github/workflows/publish.yml:18:7
    |
-16 |       contents: write
+18 |       contents: write
    |       ^^^^^^^^^^^^^^^ needs an explanatory comment
-17 |       pull-requests: read
+19 |       pull-requests: read
    |       ^^^^^^^^^^^^^^^^^^^ needs an explanatory comment
-18 |       id-token: write
+20 |       id-token: write
    |       ^^^^^^^^^^^^^^^ needs an explanatory comment
    |
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#undocumented-permissions
 
 help[undocumented-permissions]: permissions without explanatory comments
-  --> .github/workflows/publish.yml:42:7
+  --> .github/workflows/publish.yml:44:7
    |
-42 |       contents: write
+44 |       contents: write
    |       ^^^^^^^^^^^^^^^ needs an explanatory comment
-43 |       pull-requests: write
+45 |       pull-requests: write
    |       ^^^^^^^^^^^^^^^^^^^^ needs an explanatory comment
    |
    = note: audit confidence → High
@@ -98,4 +83,4 @@ help[template-injection]: code injection via template expansion
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
-9 findings: 0 informational, 3 low, 6 medium, 0 high
+8 findings: 0 informational, 3 low, 5 medium, 0 high

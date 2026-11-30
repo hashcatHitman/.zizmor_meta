@@ -1,18 +1,8 @@
-warning[dependabot-cooldown]: insufficient cooldown in Dependabot updates
- --> .github/dependabot.yml:3:5
-  |
-3 |   - package-ecosystem: "github-actions"
-  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ insufficient implicit default-days (less than 7)
-  |
-  = note: audit confidence → High
-  = note: this finding has an auto-fix
-  = help: audit documentation → https://docs.zizmor.sh/audits/#dependabot-cooldown
-
 help[artipacked]: credential persistence through GitHub Actions artifacts
   --> .github/workflows/audit.yml:23:9
    |
-23 |       - uses: actions/checkout@v7
-   |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+23 |       - uses: actions/checkout@v7.0.1
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
    = note: this finding has an auto-fix
@@ -36,26 +26,6 @@ warning[excessive-permissions]: overly broad permissions
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/audit.yml:23:15
-   |
-23 |       - uses: actions/checkout@v7
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/audit.yml:28:15
-   |
-28 |       - uses: rustsec/audit-check@v2.0.0
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
 help[undocumented-permissions]: permissions without explanatory comments
   --> .github/workflows/audit.yml:15:3
    |
@@ -70,8 +40,8 @@ help[undocumented-permissions]: permissions without explanatory comments
 help[artipacked]: credential persistence through GitHub Actions artifacts
   --> .github/workflows/ci.yml:21:9
    |
-21 |       - uses: actions/checkout@v7
-   |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+21 |       - uses: actions/checkout@v7.0.1
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
    = note: this finding has an auto-fix
@@ -80,8 +50,8 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
 help[artipacked]: credential persistence through GitHub Actions artifacts
   --> .github/workflows/ci.yml:46:9
    |
-46 |       - uses: actions/checkout@v7
-   |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+46 |       - uses: actions/checkout@v7.0.1
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
    = note: this finding has an auto-fix
@@ -90,18 +60,18 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
 help[artipacked]: credential persistence through GitHub Actions artifacts
   --> .github/workflows/ci.yml:91:9
    |
-91 |       - uses: actions/checkout@v7
-   |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+91 |       - uses: actions/checkout@v7.0.1
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yml:140:9
+   --> .github/workflows/ci.yml:143:9
     |
-140 |       - uses: actions/checkout@v7
-    |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+143 |       - uses: actions/checkout@v7.0.1
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
     = note: this finding has an auto-fix
@@ -115,8 +85,8 @@ warning[excessive-permissions]: overly broad permissions
   3 | | on:
   4 | |   push:
 ...   |
-155 | |       - run: just lint
-156 | |       - run: just lint-dependencies-udeps
+160 | |           GH_TOKEN: ${{ github.token }}
+161 | |       - run: just lint-dependencies-udeps
     | |__________________________________________^ default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
@@ -128,7 +98,7 @@ warning[excessive-permissions]: overly broad permissions
 18 | /   sqlx:
 19 | |     runs-on: ubuntu-latest
 20 | |     steps:
-21 | |       - uses: actions/checkout@v7
+21 | |       - uses: actions/checkout@v7.0.1
 ...  |
 40 | |         if: ${{ always() }}
 41 | |         run: just compose-down-and-wipe
@@ -146,7 +116,7 @@ warning[excessive-permissions]: overly broad permissions
 43 | /   test:
 44 | |     runs-on: ubuntu-latest
 45 | |     steps:
-46 | |       - uses: actions/checkout@v7
+46 | |       - uses: actions/checkout@v7.0.1
 ...  |
 85 | |         if: ${{ always() }}
 86 | |         run: just compose-down-and-wipe
@@ -164,7 +134,7 @@ warning[excessive-permissions]: overly broad permissions
  88 | /   GUI_test:
  89 | |     runs-on: ubuntu-latest
  90 | |     steps:
- 91 | |       - uses: actions/checkout@v7
+ 91 | |       - uses: actions/checkout@v7.0.1
 ...   |
 132 | |         if: ${{ always() }}
 133 | |         run: just compose-down-and-wipe
@@ -176,198 +146,11 @@ warning[excessive-permissions]: overly broad permissions
     = note: audit confidence → Medium
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
-warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yml:135:3
-    |
-135 | /   lint-format:
-136 | |     name: linters & formatters
-137 | |     runs-on: ubuntu-latest
-...   |
-155 | |       - run: just lint
-156 | |       - run: just lint-dependencies-udeps
-    | |                                          ^
-    | |                                          |
-    | |__________________________________________this job
-    |                                            default permissions used due to no permissions: block
-    |
-    = note: audit confidence → Medium
-    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/ci.yml:21:15
-   |
-21 |       - uses: actions/checkout@v7
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/ci.yml:23:15
-   |
-23 |       - uses: jdx/mise-action@v5
-   |               ^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/ci.yml:29:15
-   |
-29 |         uses: Swatinem/rust-cache@v2
-   |               ^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/ci.yml:34:15
-   |
-34 |         uses: docker/setup-buildx-action@v4
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/ci.yml:46:15
-   |
-46 |       - uses: actions/checkout@v7
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/ci.yml:49:15
-   |
-49 |         uses: jlumbroso/free-disk-space@v2.0.0
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/ci.yml:64:15
-   |
-64 |       - uses: jdx/mise-action@v5
-   |               ^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/ci.yml:70:15
-   |
-70 |         uses: Swatinem/rust-cache@v2
-   |               ^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/ci.yml:75:15
-   |
-75 |         uses: docker/setup-buildx-action@v4
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/ci.yml:91:15
-   |
-91 |       - uses: actions/checkout@v7
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/ci.yml:94:15
-   |
-94 |         uses: jlumbroso/free-disk-space@v2.0.0
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/ci.yml:110:15
-    |
-110 |         uses: docker/setup-buildx-action@v4
-    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-    |
-    = note: audit confidence → High
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/ci.yml:113:15
-    |
-113 |         uses: crazy-max/ghaction-github-runtime@v4
-    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-    |
-    = note: audit confidence → High
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/ci.yml:115:15
-    |
-115 |       - uses: jdx/mise-action@v5
-    |               ^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-    |
-    = note: audit confidence → High
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/ci.yml:140:15
-    |
-140 |       - uses: actions/checkout@v7
-    |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-    |
-    = note: audit confidence → High
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/ci.yml:142:15
-    |
-142 |       - uses: jdx/mise-action@v5
-    |               ^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-    |
-    = note: audit confidence → High
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/ci.yml:150:15
-    |
-150 |         uses: Swatinem/rust-cache@v2
-    |               ^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-    |
-    = note: audit confidence → High
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
 help[artipacked]: credential persistence through GitHub Actions artifacts
   --> .github/workflows/commit-sqlx-changes.yml:33:9
    |
-33 |       - uses: actions/checkout@v7
-   |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+33 |       - uses: actions/checkout@v7.0.1
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
    = note: this finding has an auto-fix
@@ -391,46 +174,6 @@ error[excessive-permissions]: overly broad permissions
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/commit-sqlx-changes.yml:33:15
-   |
-33 |       - uses: actions/checkout@v7
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/commit-sqlx-changes.yml:41:15
-   |
-41 |         uses: jdx/mise-action@v5
-   |               ^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/commit-sqlx-changes.yml:47:15
-   |
-47 |         uses: Swatinem/rust-cache@v2
-   |               ^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/commit-sqlx-changes.yml:68:15
-   |
-68 |         uses: peter-evans/create-pull-request@v8
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
 help[undocumented-permissions]: permissions without explanatory comments
   --> .github/workflows/commit-sqlx-changes.yml:23:3
    |
@@ -448,8 +191,8 @@ info[superfluous-actions]: action functionality is already included by the runne
 66 |       - name: Open pull request
    |         ----------------------- this step
 67 |         if: ${{ steps.sqlx_check.outputs.need_pr == '1' }}
-68 |         uses: peter-evans/create-pull-request@v8
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `gh pr create` in a script step
+68 |         uses: peter-evans/create-pull-request@v8.1.3
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `gh pr create` in a script step
    |
    = note: audit confidence → Low
    = help: audit documentation → https://docs.zizmor.sh/audits/#superfluous-actions
@@ -493,52 +236,12 @@ help[self-repository]: use GitHub's dedicated self-repository syntax
 help[artipacked]: credential persistence through GitHub Actions artifacts
   --> .github/workflows/dev-guide.yml:17:9
    |
-17 |       - uses: actions/checkout@v7
-   |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+17 |       - uses: actions/checkout@v7.0.1
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/dev-guide.yml:17:15
-   |
-17 |       - uses: actions/checkout@v7
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/dev-guide.yml:23:15
-   |
-23 |         uses: jdx/mise-action@v5
-   |               ^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/dev-guide.yml:33:15
-   |
-33 |       - uses: actions/upload-pages-artifact@v5
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/dev-guide.yml:51:15
-   |
-51 |         uses: actions/deploy-pages@v5
-   |               ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 help[undocumented-permissions]: permissions without explanatory comments
   --> .github/workflows/dev-guide.yml:43:7
@@ -583,66 +286,6 @@ warning[excessive-permissions]: overly broad permissions
     |
     = note: audit confidence → Medium
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/docker-pipeline.yml:33:15
-   |
-33 |       - uses: actions/checkout@v7
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/docker-pipeline.yml:38:15
-   |
-38 |         uses: docker/setup-buildx-action@v4
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/docker-pipeline.yml:42:15
-   |
-42 |         uses: aws-actions/configure-aws-credentials@v6
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/docker-pipeline.yml:50:15
-   |
-50 |         uses: aws-actions/amazon-ecr-login@v2
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/docker-pipeline.yml:53:15
-   |
-53 |         uses: docker/bake-action@v7
-   |               ^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/docker-pipeline.yml:96:15
-   |
-96 |         uses: aws-actions/amazon-ecs-deploy-task-definition@v2
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 warning[excessive-permissions]: overly broad permissions
   --> .github/workflows/docker.yml:1:1
@@ -703,16 +346,6 @@ error[excessive-permissions]: overly broad permissions
   = note: audit confidence → High
   = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/on-pr-review-approve.yml:14:15
-   |
-14 |       - uses: actions-ecosystem/action-remove-labels@v1
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
 help[undocumented-permissions]: permissions without explanatory comments
  --> .github/workflows/on-pr-review-approve.yml:7:3
   |
@@ -725,8 +358,8 @@ help[undocumented-permissions]: permissions without explanatory comments
 info[superfluous-actions]: action functionality is already included by the runner
   --> .github/workflows/on-pr-review-approve.yml:14:15
    |
-14 |         - uses: actions-ecosystem/action-remove-labels@v1
-   |           -     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `gh issue edit --remove-label` or `gh pr edit --remove-label` in a script step
+14 |         - uses: actions-ecosystem/action-remove-labels@v1.3.0
+   |           -     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `gh issue edit --remove-label` or `gh pr edit --remove-label` in a script step
    |  _________|
    | |
 15 | |         with:
@@ -741,7 +374,7 @@ info[superfluous-actions]: action functionality is already included by the runne
 help[artipacked]: credential persistence through GitHub Actions artifacts
   --> .github/workflows/publish.yml:26:9
    |
-26 |         - uses: actions/checkout@v7
+26 |         - uses: actions/checkout@v7.0.1
    |  _________^
 27 | |         if: startsWith(github.ref_name, matrix.tag_prefix)
    | |__________________________________________________________^ does not set persist-credentials: false
@@ -775,26 +408,6 @@ help[template-injection]: code injection via template expansion
    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/publish.yml:26:15
-   |
-26 |       - uses: actions/checkout@v7
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/publish.yml:29:15
-   |
-29 |       - uses: rust-lang/crates-io-auth-action@v1
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
   --> github-actions/build/action.yml:84:13
    |
 84 |       uses: Swatinem/rust-cache@v2
@@ -824,4 +437,4 @@ error[unpinned-uses]: unpinned action reference
     = note: this finding has an auto-fix
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-75 findings: 2 informational, 18 low, 12 medium, 43 high
+37 findings: 2 informational, 18 low, 10 medium, 7 high

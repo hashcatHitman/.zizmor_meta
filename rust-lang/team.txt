@@ -136,16 +136,6 @@ error[github-app]: dangerous use of GitHub App tokens
    = tip: specify at least one `permission-<name>` input to limit the token's permissions
    = help: audit documentation → https://docs.zizmor.sh/audits/#github-app
 
-error[github-app]: dangerous use of GitHub App tokens
-  --> .github/workflows/check-untracked-repos.yml:84:15
-   |
-84 |         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ app token inherits blanket installation permissions
-   |
-   = note: audit confidence → High
-   = tip: specify at least one `permission-<name>` input to limit the token's permissions
-   = help: audit documentation → https://docs.zizmor.sh/audits/#github-app
-
 error[dangerous-triggers]: use of fundamentally insecure workflow trigger
   --> .github/workflows/dry-run.yml:16:3
    |
@@ -155,4 +145,16 @@ error[dangerous-triggers]: use of fundamentally insecure workflow trigger
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#dangerous-triggers
 
-19 findings (5 suppressed): 0 informational, 0 low, 0 medium, 14 high
+error[unsafe-checkout]: unsafe Git checkout
+  --> .github/workflows/dry-run.yml:43:11
+   |
+35 |       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+   |               --------------------------------------------------------- this checkout
+...
+43 |           allow-unsafe-pr-checkout: true
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ enables unsafe checkouts here
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unsafe-checkout
+
+17 findings (3 suppressed): 0 informational, 0 low, 0 medium, 14 high

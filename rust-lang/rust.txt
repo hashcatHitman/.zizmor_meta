@@ -11,16 +11,16 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yml:120:9
+   --> .github/workflows/ci.yml:109:9
     |
-120 |         - name: checkout the source code
+109 |         - name: checkout the source code
     |  _________^
-121 | |         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-122 | |         with:
-123 | |           fetch-depth: 2
-124 | |
-125 | |       # Free up disk space on Linux or macOS by removing preinstalled components that
-126 | |       # we do not need.
+110 | |         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+111 | |         with:
+112 | |           fetch-depth: 2
+113 | |
+114 | |       # Free up disk space on Linux or macOS by removing preinstalled components that
+115 | |       # we do not need.
     | |_______________________^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -28,14 +28,14 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yml:373:9
+   --> .github/workflows/ci.yml:330:9
     |
-373 |         - name: checkout the source code
+330 |         - name: checkout the source code
     |  _________^
-374 | |         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-375 | |         with:
-376 | |           fetch-depth: 2
-377 | |       # Publish the toolstate if an auto build succeeds (just before push to the default branch)
+331 | |         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+332 | |         with:
+333 | |           fetch-depth: 2
+334 | |       # Publish the toolstate if an auto build succeeds (just before push to the default branch)
     | |________________________________________________________________________________________________^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -127,92 +127,68 @@ help[undocumented-permissions]: permissions without explanatory comments
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#undocumented-permissions
 
-help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/post-merge.yml:18:9
-   |
-18 |         - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-   |  _________^
-19 | |         with:
-20 | |           # Make sure that we have enough commits to find the parent merge commit.
-21 | |           # Since all merges should be through merge commits, fetching two commits
-22 | |           # should be enough to get the parent bors merge commit.
-23 | |           fetch-depth: 2
-   | |________________________^ does not set persist-credentials: false
-   |
-   = note: audit confidence → Low
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
 warning[excessive-permissions]: overly broad permissions
-  --> .github/workflows/post-merge.yml:4:1
+  --> .github/workflows/post-merge.yml:7:1
    |
- 4 | / name: Post merge analysis
- 5 | |
- 6 | | on:
- 7 | |   push:
+ 7 | / name: Post merge workflow
+ 8 | |
+ 9 | | on:
+10 | |   push:
 ...  |
-53 | |           gh pr comment ${HEAD_PR} -F output.log
-   | |_________________________________________________^ default permissions used due to no permissions: block
+80 | |           GITHUB_SHA: ${{ github.sha }}
+81 | |           TEMPDIR: ${{ runner.temp }}
+   | |______________________________________^ default permissions used due to no permissions: block
    |
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 help[template-injection]: code injection via template expansion
-  --> .github/workflows/post-merge.yml:36:45
+  --> .github/workflows/post-merge.yml:40:45
    |
-27 |         run: |
+31 |         run: |
    |         --- this run block
 ...
-36 |           HEAD_PR=`gh pr list --search "${{ github.sha }}" --state merged --json number --jq '.[0].number'`
+40 |           HEAD_PR=`gh pr list --search "${{ github.sha }}" --state merged --json number --jq '.[0].number'`
    |                                             ^^^^^^^^^^ may expand into attacker-controllable code
    |
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-  --> .github/workflows/post-merge.yml:38:41
+  --> .github/workflows/post-merge.yml:42:41
    |
-27 |         run: |
+31 |         run: |
    |         --- this run block
 ...
-38 |             echo "PR for commit SHA ${{ github.sha }} not found, exiting"
+42 |             echo "PR for commit SHA ${{ github.sha }} not found, exiting"
    |                                         ^^^^^^^^^^ may expand into attacker-controllable code
    |
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-  --> .github/workflows/post-merge.yml:38:41
+  --> .github/workflows/post-merge.yml:42:41
    |
-27 |         run: |
+31 |         run: |
    |         --- this run block
 ...
-38 |             echo "PR for commit SHA ${{ github.sha }} not found, exiting"
+42 |             echo "PR for commit SHA ${{ github.sha }} not found, exiting"
    |                                         ^^^^^^^^^^ may expand into attacker-controllable code
    |
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-  --> .github/workflows/post-merge.yml:49:79
+  --> .github/workflows/post-merge.yml:53:79
    |
-27 |         run: |
+31 |         run: |
    |         --- this run block
 ...
-49 |           cargo run --locked --release post-merge-report ${PARENT_COMMIT} ${{ github.sha }} >> output.log
+53 |           cargo run --locked --release post-merge-report ${PARENT_COMMIT} ${{ github.sha }} >> output.log
    |                                                                               ^^^^^^^^^^ may expand into attacker-controllable code
    |
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[undocumented-permissions]: permissions without explanatory comments
-  --> .github/workflows/post-merge.yml:16:7
-   |
-16 |       pull-requests: write
-   |       ^^^^^^^^^^^^^^^^^^^^ needs an explanatory comment
-   |
-   = note: audit confidence → High
-   = help: audit documentation → https://docs.zizmor.sh/audits/#undocumented-permissions
 
 error[unpinned-uses]: unpinned action reference
   --> compiler/rustc_codegen_gcc/.github/actions/checkout-rust/action.yml:26:13
@@ -234,4 +210,4 @@ error[unpinned-uses]: unpinned action reference
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-20 findings: 0 informational, 14 low, 2 medium, 4 high
+18 findings: 0 informational, 12 low, 2 medium, 4 high

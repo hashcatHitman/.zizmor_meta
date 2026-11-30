@@ -54,9 +54,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/test.yml:134:9
+   --> .github/workflows/test.yml:146:9
     |
-134 |       - uses: actions/checkout@v7
+146 |       - uses: actions/checkout@v7
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -64,9 +64,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/test.yml:181:9
+   --> .github/workflows/test.yml:193:9
     |
-181 |       - uses: actions/checkout@v7
+193 |       - uses: actions/checkout@v7
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -74,9 +74,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/test.yml:205:9
+   --> .github/workflows/test.yml:217:9
     |
-205 |       - uses: actions/checkout@v7
+217 |       - uses: actions/checkout@v7
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -84,9 +84,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/test.yml:236:9
+   --> .github/workflows/test.yml:248:9
     |
-236 |       - uses: actions/checkout@v7
+248 |       - uses: actions/checkout@v7
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -94,9 +94,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/test.yml:257:9
+   --> .github/workflows/test.yml:269:9
     |
-257 |       - uses: actions/checkout@v7
+269 |       - uses: actions/checkout@v7
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -104,9 +104,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/test.yml:276:9
+   --> .github/workflows/test.yml:288:9
     |
-276 |       - uses: actions/checkout@v7
+288 |       - uses: actions/checkout@v7
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -114,9 +114,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/test.yml:319:9
+   --> .github/workflows/test.yml:345:9
     |
-319 |       - uses: actions/checkout@v7
+345 |       - uses: actions/checkout@v7
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -124,9 +124,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/test.yml:338:9
+   --> .github/workflows/test.yml:364:9
     |
-338 |       - uses: actions/checkout@v7
+364 |       - uses: actions/checkout@v7
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -300,7 +300,7 @@ help[template-injection]: code injection via template expansion
 help[template-injection]: code injection via template expansion
    --> .github/workflows/test.yml:113:33
     |
-113 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal
+113 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
     |         --- this run block      ^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -308,27 +308,48 @@ help[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:114:38
+   --> .github/workflows/test.yml:113:88
     |
-114 |       - run: cargo test --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
+113 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
+    |         --- this run block                                                             ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
+    |
+    = note: audit confidence → High
+    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
+
+info[template-injection]: code injection via template expansion
+   --> .github/workflows/test.yml:125:24
+    |
+125 |         run: echo "${{ steps.msys2.outputs.msys2-location }}/mingw32/bin" >> "$GITHUB_PATH"
+    |         ---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
+    |         |
+    |         this run block
+    |
+    = note: audit confidence → Low
+    = note: this finding has an auto-fix
+    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
+
+help[template-injection]: code injection via template expansion
+   --> .github/workflows/test.yml:126:38
+    |
+126 |       - run: cargo test --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
     |         --- this run block           ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:114:80
+   --> .github/workflows/test.yml:126:80
     |
-114 |       - run: cargo test --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
+126 |       - run: cargo test --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
     |         --- this run block                                                     ^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:143:83
+   --> .github/workflows/test.yml:155:83
     |
-143 |         run: curl -L https://github.com/mstorsjo/llvm-mingw/releases/download/${{ env.LLVM_MINGW_VERSION }}/llvm-mingw-${{ env.LLVM...
+155 |         run: curl -L https://github.com/mstorsjo/llvm-mingw/releases/download/${{ env.LLVM_MINGW_VERSION }}/llvm-mingw-${{ env.LLVM...
     |         --- this run block                                                        ^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -336,9 +357,9 @@ help[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:143:124
+   --> .github/workflows/test.yml:155:124
     |
-143 | ...   run: curl -L https://github.com/mstorsjo/llvm-mingw/releases/download/${{ env.LLVM_MINGW_VERSION }}/llvm-mingw-${{ env.LLVM_MINGW_VERSION }}...
+155 | ...   run: curl -L https://github.com/mstorsjo/llvm-mingw/releases/download/${{ env.LLVM_MINGW_VERSION }}/llvm-mingw-${{ env.LLVM_MINGW_VERSION }}...
     |       --- this run block                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -346,9 +367,9 @@ help[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:145:24
+   --> .github/workflows/test.yml:157:24
     |
-145 |         run: echo "${{ github.workspace }}/llvm-mingw-${{ env.LLVM_MINGW_VERSION }}-ucrt-ubuntu-22.04-x86_64/bin" >> $GITHUB_PATH
+157 |         run: echo "${{ github.workspace }}/llvm-mingw-${{ env.LLVM_MINGW_VERSION }}-ucrt-ubuntu-22.04-x86_64/bin" >> $GITHUB_PATH
     |         ---            ^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |         |
     |         this run block
@@ -357,9 +378,9 @@ help[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:145:59
+   --> .github/workflows/test.yml:157:59
     |
-145 |         run: echo "${{ github.workspace }}/llvm-mingw-${{ env.LLVM_MINGW_VERSION }}-ucrt-ubuntu-22.04-x86_64/bin" >> $GITHUB_PATH
+157 |         run: echo "${{ github.workspace }}/llvm-mingw-${{ env.LLVM_MINGW_VERSION }}-ucrt-ubuntu-22.04-x86_64/bin" >> $GITHUB_PATH
     |         --- this run block                                ^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -367,9 +388,9 @@ help[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:146:33
+   --> .github/workflows/test.yml:158:33
     |
-146 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
+158 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
     |         --- this run block      ^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -377,36 +398,36 @@ help[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:146:88
+   --> .github/workflows/test.yml:158:88
     |
-146 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
+158 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
     |         --- this run block                                                             ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:147:39
+   --> .github/workflows/test.yml:159:39
     |
-147 |       - run: cargo check --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
+159 |       - run: cargo check --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
     |         --- this run block            ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:147:81
+   --> .github/workflows/test.yml:159:81
     |
-147 |       - run: cargo check --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
+159 |       - run: cargo check --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
     |         --- this run block                                                      ^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:182:33
+   --> .github/workflows/test.yml:194:33
     |
-182 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
+194 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
     |         --- this run block      ^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -414,51 +435,51 @@ help[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:182:88
+   --> .github/workflows/test.yml:194:88
     |
-182 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
+194 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
     |         --- this run block                                                             ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:188:35
+   --> .github/workflows/test.yml:200:35
     |
-187 | ...   run: |
+199 | ...   run: |
     |       --- this run block
-188 | ...     cross test --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}  ${{ matrix.mode }} -- --test-threads=...
+200 | ...     cross test --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}  ${{ matrix.mode }} -- --test-threads=...
     |                                 ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:188:77
+   --> .github/workflows/test.yml:200:77
     |
-187 |         run: |
+199 |         run: |
     |         --- this run block
-188 |           cross test --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}  ${{ matrix.mode }} -- --test-thread...
+200 |           cross test --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}  ${{ matrix.mode }} -- --test-thread...
     |                                                                             ^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:188:101
+   --> .github/workflows/test.yml:200:101
     |
-187 |         run: |
+199 |         run: |
     |         --- this run block
-188 |           cross test --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}  ${{ matrix.mode }} -- --test-thread...
+200 |           cross test --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}  ${{ matrix.mode }} -- --test-thread...
     |                                                                                                     ^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:206:33
+   --> .github/workflows/test.yml:218:33
     |
-206 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
+218 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
     |         --- this run block      ^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -466,36 +487,36 @@ help[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:206:88
+   --> .github/workflows/test.yml:218:88
     |
-206 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
+218 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
     |         --- this run block                                                             ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:207:39
+   --> .github/workflows/test.yml:219:39
     |
-207 |       - run: cargo build --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
+219 |       - run: cargo build --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
     |         --- this run block            ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:207:81
+   --> .github/workflows/test.yml:219:81
     |
-207 |       - run: cargo build --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
+219 |       - run: cargo build --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
     |         --- this run block                                                      ^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:237:33
+   --> .github/workflows/test.yml:249:33
     |
-237 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
+249 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
     |         --- this run block      ^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -503,36 +524,36 @@ help[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:237:88
+   --> .github/workflows/test.yml:249:88
     |
-237 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
+249 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
     |         --- this run block                                                             ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:240:39
+   --> .github/workflows/test.yml:252:39
     |
-240 |       - run: cross build --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
+252 |       - run: cross build --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
     |         --- this run block            ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:240:81
+   --> .github/workflows/test.yml:252:81
     |
-240 |       - run: cross build --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
+252 |       - run: cross build --target ${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
     |         --- this run block                                                      ^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:258:33
+   --> .github/workflows/test.yml:270:33
     |
-258 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
+270 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
     |         --- this run block      ^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -540,36 +561,36 @@ help[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:258:88
+   --> .github/workflows/test.yml:270:88
     |
-258 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
+270 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
     |         --- this run block                                                             ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:259:39
+   --> .github/workflows/test.yml:271:39
     |
-259 |       - run: cargo build --target=${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
+271 |       - run: cargo build --target=${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
     |         --- this run block            ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:259:81
+   --> .github/workflows/test.yml:271:81
     |
-259 |       - run: cargo build --target=${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
+271 |       - run: cargo build --target=${{ matrix.rust_target }} --manifest-path=${{ matrix.manifest }}
     |         --- this run block                                                      ^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:277:33
+   --> .github/workflows/test.yml:289:33
     |
-277 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
+289 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
     |         --- this run block      ^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -577,54 +598,54 @@ help[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:277:88
+   --> .github/workflows/test.yml:289:88
     |
-277 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
+289 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
     |         --- this run block                                                             ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:287:28
+   --> .github/workflows/test.yml:299:28
     |
-285 |         run: |
+297 |         run: |
     |         --- this run block
-286 |           set -eux
-287 |           xwin_version=${{ matrix.xwin_version }}
+298 |           set -eux
+299 |           xwin_version=${{ matrix.xwin_version }}
     |                            ^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:310:36
+   --> .github/workflows/test.yml:322:36
     |
-308 |         run: |
+320 |         run: |
     |         --- this run block
-309 |           set -eux
-310 |           cargo build --target ${{ matrix.rust_target }} --manifest-path ${{ matrix.manifest }}
+321 |           set -eux
+322 |           cargo build --target ${{ matrix.rust_target }} --manifest-path ${{ matrix.manifest }}
     |                                    ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:310:78
+   --> .github/workflows/test.yml:322:78
     |
-308 |         run: |
+320 |         run: |
     |         --- this run block
-309 |           set -eux
-310 |           cargo build --target ${{ matrix.rust_target }} --manifest-path ${{ matrix.manifest }}
+321 |           set -eux
+322 |           cargo build --target ${{ matrix.rust_target }} --manifest-path ${{ matrix.manifest }}
     |                                                                              ^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:320:33
+   --> .github/workflows/test.yml:346:33
     |
-320 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target wasm32-wasip1
+346 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
     |         --- this run block      ^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -632,32 +653,111 @@ help[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:322:147
+   --> .github/workflows/test.yml:346:88
     |
-321 | ... - run: |
-    |       --- this run block
-322 | ...     curl -Lf https://github.com/bytecodealliance/wasmtime/releases/download/v24.0.0/wasmtime-v24.0.0-x86_64-linux.tar.xz | tar xJf - -C ${{ runner.tool_cache }}
-    |                                                                                                                                                 ^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
+346 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.rust_target }}
+    |         --- this run block                                                             ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:323:21
+   --> .github/workflows/test.yml:348:87
     |
-321 |       - run: |
+347 |       - run: |
     |         --- this run block
-322 |           curl -Lf https://github.com/bytecodealliance/wasmtime/releases/download/v2...
-323 |           echo "${{ runner.tool_cache }}/wasmtime-v24.0.0-x86_64-linux" >> $GITHUB_PATH
+348 |           curl -Lf https://github.com/bytecodealliance/wasmtime/releases/download/${{ env.WASMTIME_VERSION }}/wasmtime-${{ env.WASM...
+    |                                                                                       ^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
+    |
+    = note: audit confidence → High
+    = note: this finding has an auto-fix
+    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
+
+help[template-injection]: code injection via template expansion
+   --> .github/workflows/test.yml:348:124
+    |
+347 | ... - run: |
+    |       --- this run block
+348 | ...     curl -Lf https://github.com/bytecodealliance/wasmtime/releases/download/${{ env.WASMTIME_VERSION }}/wasmtime-${{ env.WASMTIME_VERSION }}...
+    |                                                                                                                          ^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
+    |
+    = note: audit confidence → High
+    = note: this finding has an auto-fix
+    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
+
+help[template-injection]: code injection via template expansion
+   --> .github/workflows/test.yml:348:187
+    |
+347 | ... - run: |
+    |       --- this run block
+348 | ...     curl -Lf https://github.com/bytecodealliance/wasmtime/releases/download/${{ env.WASMTIME_VERSION }}/wasmtime-${{ env.WASMTIME_VERSION }}-x86_64-linux.tar.xz | tar xJf - -C ${{ runner.tool_cache }}
+    |                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
+    |
+    = note: audit confidence → High
+    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
+
+help[template-injection]: code injection via template expansion
+   --> .github/workflows/test.yml:349:21
+    |
+347 |       - run: |
+    |         --- this run block
+348 |           curl -Lf https://github.com/bytecodealliance/wasmtime/releases/download/${{ env.WASMTIME_VERSI...
+349 |           echo "${{ runner.tool_cache }}/wasmtime-${{ env.WASMTIME_VERSION }}-x86_64-linux" >> $GITHUB_PATH
     |                     ^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/test.yml:339:33
+   --> .github/workflows/test.yml:349:55
     |
-339 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --component miri
+347 |       - run: |
+    |         --- this run block
+348 |           curl -Lf https://github.com/bytecodealliance/wasmtime/releases/download/${{ env.WASMTIME_VERSI...
+349 |           echo "${{ runner.tool_cache }}/wasmtime-${{ env.WASMTIME_VERSION }}-x86_64-linux" >> $GITHUB_PATH
+    |                                                       ^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
+    |
+    = note: audit confidence → High
+    = note: this finding has an auto-fix
+    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
+
+help[template-injection]: code injection via template expansion
+   --> .github/workflows/test.yml:350:21
+    |
+347 |       - run: |
+    |         --- this run block
+...
+350 |           echo "${{ matrix.runner_var }}=wasmtime run ${{ matrix.wasmtime_flags }} --" >> $GITHUB_ENV
+    |                     ^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
+    |
+    = note: audit confidence → High
+    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
+
+help[template-injection]: code injection via template expansion
+   --> .github/workflows/test.yml:350:59
+    |
+347 |       - run: |
+    |         --- this run block
+...
+350 |           echo "${{ matrix.runner_var }}=wasmtime run ${{ matrix.wasmtime_flags }} --" >> $GITHUB_ENV
+    |                                                           ^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
+    |
+    = note: audit confidence → High
+    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
+
+help[template-injection]: code injection via template expansion
+   --> .github/workflows/test.yml:351:38
+    |
+351 |       - run: cargo test --target ${{ matrix.rust_target }} --all -- --nocapture
+    |         --- this run block           ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
+    |
+    = note: audit confidence → High
+    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
+
+help[template-injection]: code injection via template expansion
+   --> .github/workflows/test.yml:365:33
+    |
+365 |       - run: rustup install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --component miri
     |         --- this run block      ^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -704,9 +804,19 @@ error[unpinned-uses]: unpinned action reference
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/test.yml:134:15
+   --> .github/workflows/test.yml:117:15
     |
-134 |       - uses: actions/checkout@v7
+117 |         uses: msys2/setup-msys2@v2
+    |               ^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |
+    = note: audit confidence → High
+    = note: this finding has an auto-fix
+    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+   --> .github/workflows/test.yml:146:15
+    |
+146 |       - uses: actions/checkout@v7
     |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
@@ -714,9 +824,9 @@ error[unpinned-uses]: unpinned action reference
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/test.yml:137:15
+   --> .github/workflows/test.yml:149:15
     |
-137 |         uses: actions/cache@v6
+149 |         uses: actions/cache@v6
     |               ^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
@@ -724,9 +834,9 @@ error[unpinned-uses]: unpinned action reference
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/test.yml:181:15
+   --> .github/workflows/test.yml:193:15
     |
-181 |       - uses: actions/checkout@v7
+193 |       - uses: actions/checkout@v7
     |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
@@ -734,9 +844,9 @@ error[unpinned-uses]: unpinned action reference
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/test.yml:205:15
+   --> .github/workflows/test.yml:217:15
     |
-205 |       - uses: actions/checkout@v7
+217 |       - uses: actions/checkout@v7
     |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
@@ -744,9 +854,9 @@ error[unpinned-uses]: unpinned action reference
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/test.yml:236:15
+   --> .github/workflows/test.yml:248:15
     |
-236 |       - uses: actions/checkout@v7
+248 |       - uses: actions/checkout@v7
     |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
@@ -754,9 +864,9 @@ error[unpinned-uses]: unpinned action reference
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/test.yml:257:15
+   --> .github/workflows/test.yml:269:15
     |
-257 |       - uses: actions/checkout@v7
+269 |       - uses: actions/checkout@v7
     |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
@@ -764,9 +874,9 @@ error[unpinned-uses]: unpinned action reference
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/test.yml:276:15
+   --> .github/workflows/test.yml:288:15
     |
-276 |       - uses: actions/checkout@v7
+288 |       - uses: actions/checkout@v7
     |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
@@ -774,9 +884,9 @@ error[unpinned-uses]: unpinned action reference
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/test.yml:319:15
+   --> .github/workflows/test.yml:345:15
     |
-319 |       - uses: actions/checkout@v7
+345 |       - uses: actions/checkout@v7
     |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
@@ -784,13 +894,13 @@ error[unpinned-uses]: unpinned action reference
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/test.yml:338:15
+   --> .github/workflows/test.yml:364:15
     |
-338 |       - uses: actions/checkout@v7
+364 |       - uses: actions/checkout@v7
     |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
     = note: this finding has an auto-fix
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-81 findings: 0 informational, 67 low, 1 medium, 13 high
+91 findings: 1 informational, 75 low, 1 medium, 14 high

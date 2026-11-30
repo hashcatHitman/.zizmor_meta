@@ -224,15 +224,6 @@ help[template-injection]: code injection via template expansion
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
-help[undocumented-permissions]: permissions without explanatory comments
-  --> .github/workflows/main.yml:39:7
-   |
-39 |       contents: none
-   |       ^^^^^^^^^^^^^^ needs an explanatory comment
-   |
-   = note: audit confidence → High
-   = help: audit documentation → https://docs.zizmor.sh/audits/#undocumented-permissions
-
 help[artipacked]: credential persistence through GitHub Actions artifacts
   --> .github/workflows/release-home.yml:18:9
    |
@@ -286,4 +277,4 @@ warning[excessive-permissions]: overly broad permissions
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
-27 findings: 2 informational, 23 low, 2 medium, 0 high
+26 findings: 2 informational, 22 low, 2 medium, 0 high

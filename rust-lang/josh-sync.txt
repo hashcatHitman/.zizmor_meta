@@ -1,10 +1,10 @@
 help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/rustc-pull.yml:60:9
+  --> .github/workflows/rustc-pull.yml:62:9
    |
-60 |         - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+62 |         - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
    |  _________^
-61 | |         with:
-62 | |           fetch-depth: '0'
+63 | |         with:
+64 | |           fetch-depth: '0'
    | |__________________________^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
@@ -12,54 +12,21 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/rustc-pull.yml:135:9
+   --> .github/workflows/rustc-pull.yml:137:9
     |
-135 |       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+137 |       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
     = note: this finding has an auto-fix
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
-warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/rustc-pull.yml:1:1
-    |
-  1 | / name: 'Josh Subtree Sync'
-  2 | |
-  3 | | on:
-  4 | |   workflow_call:
-...   |
-171 | |           topic: ${{ inputs.zulip-topic }}
-172 | |           content: ${{ steps.create-message.outputs.message }}
-    | |_______________________________________________________________^ default permissions used due to no permissions: block
-    |
-    = note: audit confidence → Medium
-    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
-
-warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/rustc-pull.yml:129:3
-    |
-129 | /   send-zulip-notification:
-130 | |     needs: [ perform-pull ]
-131 | |     if: ${{ !cancelled() && inputs.zulip-stream-id != '' }}
-132 | |     runs-on: ubuntu-latest
-...   |
-171 | |           topic: ${{ inputs.zulip-topic }}
-172 | |           content: ${{ steps.create-message.outputs.message }}
-    | |                                                               ^
-    | |                                                               |
-    | |_______________________________________________________________this job
-    |                                                                 default permissions used due to no permissions: block
-    |
-    = note: audit confidence → Medium
-    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
-
 error[template-injection]: code injection via template expansion
-   --> .github/workflows/rustc-pull.yml:106:23
+   --> .github/workflows/rustc-pull.yml:108:23
     |
-105 |         run: |
+107 |         run: |
     |         --- this run block
-106 |           BRANCH="${{ inputs.branch-name }}"
+108 |           BRANCH="${{ inputs.branch-name }}"
     |                       ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -67,12 +34,12 @@ error[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 error[template-injection]: code injection via template expansion
-   --> .github/workflows/rustc-pull.yml:117:43
+   --> .github/workflows/rustc-pull.yml:119:43
     |
-115 | ...   run: |
+117 | ...   run: |
     |       --- this run block
-116 | ...     # Check if an open pull request already exists
-117 | ...     RESULT=`gh pr list --author ${{ inputs.pr-author }} --state open -q 'map(select(.title=="Rustc pull update")) | length' --j...
+118 | ...     # Check if an open pull request already exists
+119 | ...     RESULT=`gh pr list --author ${{ inputs.pr-author }} --state open -q 'map(select(.title=="Rustc pull update")) | length' --j...
     |                                         ^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -80,12 +47,12 @@ error[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 error[template-injection]: code injection via template expansion
-   --> .github/workflows/rustc-pull.yml:120:41
+   --> .github/workflows/rustc-pull.yml:122:41
     |
-115 |         run: |
+117 |         run: |
     |         --- this run block
 ...
-120 |             PR_URL=`gh pr create -B ${{ inputs.pr-base-branch }} --title 'Rustc pull update' --body 'Latest update from rustc.'`
+122 |             PR_URL=`gh pr create -B ${{ inputs.pr-base-branch }} --title 'Rustc pull update' --body 'Latest update from rustc.'`
     |                                         ^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -93,12 +60,12 @@ error[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 error[template-injection]: code injection via template expansion
-   --> .github/workflows/rustc-pull.yml:124:45
+   --> .github/workflows/rustc-pull.yml:126:45
     |
-115 | ...   run: |
+117 | ...   run: |
     |       --- this run block
 ...
-124 | ...       PR_URL=`gh pr list --author ${{ inputs.pr-author }} --state open -q 'map(select(.title=="Rustc pull update")) | .[0].url'...
+126 | ...       PR_URL=`gh pr list --author ${{ inputs.pr-author }} --state open -q 'map(select(.title=="Rustc pull update")) | .[0].url'...
     |                                           ^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -106,59 +73,59 @@ error[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/rustc-pull.yml:148:21
+   --> .github/workflows/rustc-pull.yml:150:21
     |
-147 |         run: |
+149 |         run: |
     |         --- this run block
-148 |           if [ "${{ needs.perform-pull.result }}" == "failure" ]; then
+150 |           if [ "${{ needs.perform-pull.result }}" == "failure" ]; then
     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/rustc-pull.yml:149:31
+   --> .github/workflows/rustc-pull.yml:151:31
     |
-147 |         run: |
+149 |         run: |
     |         --- this run block
-148 |           if [ "${{ needs.perform-pull.result }}" == "failure" ]; then
-149 |             WORKFLOW_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+150 |           if [ "${{ needs.perform-pull.result }}" == "failure" ]; then
+151 |             WORKFLOW_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
     |                               ^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/rustc-pull.yml:149:56
+   --> .github/workflows/rustc-pull.yml:151:56
     |
-147 |         run: |
+149 |         run: |
     |         --- this run block
-148 |           if [ "${{ needs.perform-pull.result }}" == "failure" ]; then
-149 |             WORKFLOW_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+150 |           if [ "${{ needs.perform-pull.result }}" == "failure" ]; then
+151 |             WORKFLOW_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
     |                                                        ^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/rustc-pull.yml:149:94
+   --> .github/workflows/rustc-pull.yml:151:94
     |
-147 |         run: |
+149 |         run: |
     |         --- this run block
-148 |           if [ "${{ needs.perform-pull.result }}" == "failure" ]; then
-149 |             WORKFLOW_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+150 |           if [ "${{ needs.perform-pull.result }}" == "failure" ]; then
+151 |             WORKFLOW_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
     |                                                                                              ^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 error[template-injection]: code injection via template expansion
-   --> .github/workflows/rustc-pull.yml:152:49
+   --> .github/workflows/rustc-pull.yml:154:49
     |
-147 | ...   run: |
+149 | ...   run: |
     |       --- this run block
 ...
-152 | ...       CREATED_AT=`gh pr list --author ${{ inputs.pr-author }} --state open -q 'map(select(.title=="Rustc pull update")) | .[0]....
+154 | ...       CREATED_AT=`gh pr list --author ${{ inputs.pr-author }} --state open -q 'map(select(.title=="Rustc pull update")) | .[0]....
     |                                               ^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -166,12 +133,12 @@ error[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 error[template-injection]: code injection via template expansion
-   --> .github/workflows/rustc-pull.yml:153:45
+   --> .github/workflows/rustc-pull.yml:155:45
     |
-147 | ...   run: |
+149 | ...   run: |
     |       --- this run block
 ...
-153 | ...       PR_URL=`gh pr list --author ${{ inputs.pr-author }} --state open -q 'map(select(.title=="Rustc pull update")) | .[0].url'...
+155 | ...       PR_URL=`gh pr list --author ${{ inputs.pr-author }} --state open -q 'map(select(.title=="Rustc pull update")) | .[0].url'...
     |                                           ^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
@@ -179,20 +146,20 @@ error[template-injection]: code injection via template expansion
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[undocumented-permissions]: permissions without explanatory comments
-  --> .github/workflows/rustc-pull.yml:57:7
+  --> .github/workflows/rustc-pull.yml:59:7
    |
-57 |       contents: write
+59 |       contents: write
    |       ^^^^^^^^^^^^^^^ needs an explanatory comment
-58 |       pull-requests: write
+60 |       pull-requests: write
    |       ^^^^^^^^^^^^^^^^^^^^ needs an explanatory comment
    |
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#undocumented-permissions
 
 error[github-app]: dangerous use of GitHub App tokens
-  --> .github/workflows/rustc-pull.yml:97:15
+  --> .github/workflows/rustc-pull.yml:99:15
    |
-97 |       - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+99 |       - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ app token inherits blanket installation permissions
    |
    = note: audit confidence → High
@@ -200,9 +167,9 @@ error[github-app]: dangerous use of GitHub App tokens
    = help: audit documentation → https://docs.zizmor.sh/audits/#github-app
 
 error[github-app]: dangerous use of GitHub App tokens
-   --> .github/workflows/rustc-pull.yml:137:15
+   --> .github/workflows/rustc-pull.yml:139:15
     |
-137 |       - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+139 |       - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ app token inherits blanket installation permissions
     |
     = note: audit confidence → High
@@ -210,45 +177,13 @@ error[github-app]: dangerous use of GitHub App tokens
     = help: audit documentation → https://docs.zizmor.sh/audits/#github-app
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/test.yml:10:9
+  --> .github/workflows/test.yml:12:9
    |
-10 |       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+12 |       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
-warning[excessive-permissions]: overly broad permissions
-  --> .github/workflows/test.yml:1:1
-   |
- 1 | / name: CI
- 2 | | on:
- 3 | |   pull_request:
-...  |
-15 | |       - name: Check formatting
-16 | |         run: cargo fmt --all --check
-   | |_____________________________________^ default permissions used due to no permissions: block
-   |
-   = note: audit confidence → Medium
-   = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
-
-warning[excessive-permissions]: overly broad permissions
-  --> .github/workflows/test.yml:6:3
-   |
- 6 | /   test:
- 7 | |     name: Test
- 8 | |     runs-on: ubuntu-latest
- 9 | |     steps:
-...  |
-15 | |       - name: Check formatting
-16 | |         run: cargo fmt --all --check
-   | |                                     ^
-   | |                                     |
-   | |_____________________________________this job
-   |                                       default permissions used due to no permissions: block
-   |
-   = note: audit confidence → Medium
-   = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
-
-20 findings: 0 informational, 8 low, 4 medium, 8 high
+16 findings: 0 informational, 8 low, 0 medium, 8 high

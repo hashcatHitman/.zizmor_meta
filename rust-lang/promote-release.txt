@@ -54,7 +54,7 @@ warning[excessive-permissions]: overly broad permissions
    |
 10 | /   test:
 11 | |     name: Test
-12 | |     runs-on: ubuntu-latest
+12 | |     runs-on: ubuntu-24.04
 13 | |     steps:
 ...  |
 28 | |         env:
@@ -72,7 +72,7 @@ warning[excessive-permissions]: overly broad permissions
    |
 31 | /   local:
 32 | |     name: Local release
-33 | |     runs-on: ubuntu-latest
+33 | |     runs-on: ubuntu-24.04
 ...  |
 61 | |         env:
 62 | |           RUSTUP_DIST_SERVER: http://localhost:9000/static
@@ -89,7 +89,7 @@ warning[excessive-permissions]: overly broad permissions
    |
 64 | /   docker:
 65 | |     name: Build Docker image
-66 | |     runs-on: ubuntu-latest
+66 | |     runs-on: ubuntu-24.04
 ...  |
 84 | |           retention-days: 1
 85 | |         if: github.event_name == 'push' && github.repository == 'rust-lang/promote-release' && github.ref == 'refs/heads/master'

@@ -49,9 +49,19 @@ warning[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/main.yml:121:7
+   --> .github/workflows/main.yml:120:7
     |
-121 |     - uses: actions/checkout@v4
+120 |     - uses: actions/checkout@v4
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+    |
+    = note: audit confidence → Low
+    = note: this finding has an auto-fix
+    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
+
+warning[artipacked]: credential persistence through GitHub Actions artifacts
+   --> .github/workflows/main.yml:130:7
+    |
+130 |     - uses: actions/checkout@v4
     |       ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -66,8 +76,8 @@ warning[excessive-permissions]: overly broad permissions
   3 | |
   4 | | jobs:
 ...   |
-131 | |       env:
-132 | |         MIRIFLAGS: -Zmiri-tree-borrows
+140 | |       env:
+141 | |         MIRIFLAGS: -Zmiri-tree-borrows
     | |_______________________________________^ default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
@@ -130,13 +140,31 @@ warning[excessive-permissions]: overly broad permissions
 warning[excessive-permissions]: overly broad permissions
    --> .github/workflows/main.yml:98:3
     |
- 98 | /   external-platform:
- 99 | |     name: external-platform
+ 98 | /   android:
+ 99 | |     name: android
 100 | |     runs-on: ubuntu-latest
 101 | |     steps:
 ...   |
-104 | |       run: rustup update stable && rustup default stable && rustup target add x86_64-fortanix-unknown-sgx
-105 | |     - run: cargo build --target x86_64-fortanix-unknown-sgx
+104 | |       run: rustup update stable && rustup default stable && rustup target add aarch64-linux-android
+105 | |     - run: cargo build --target aarch64-linux-android
+    | |                                                     ^
+    | |                                                     |
+    | |_____________________________________________________this job
+    |                                                       default permissions used due to no permissions: block
+    |
+    = note: audit confidence → Medium
+    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
+
+warning[excessive-permissions]: overly broad permissions
+   --> .github/workflows/main.yml:107:3
+    |
+107 | /   external-platform:
+108 | |     name: external-platform
+109 | |     runs-on: ubuntu-latest
+110 | |     steps:
+...   |
+113 | |       run: rustup update stable && rustup default stable && rustup target add x86_64-fortanix-unknown-sgx
+114 | |     - run: cargo build --target x86_64-fortanix-unknown-sgx
     | |                                                           ^
     | |                                                           |
     | |___________________________________________________________this job
@@ -146,15 +174,15 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/main.yml:107:3
+   --> .github/workflows/main.yml:116:3
     |
-107 | /   fuzz:
-108 | |     name: Build Fuzzers
-109 | |     runs-on: ubuntu-latest
-110 | |     steps:
+116 | /   fuzz:
+117 | |     name: Build Fuzzers
+118 | |     runs-on: ubuntu-latest
+119 | |     steps:
 ...   |
-114 | |     - run: cargo install cargo-fuzz
-115 | |     - run: cargo fuzz build --dev
+123 | |     - run: cargo install cargo-fuzz
+124 | |     - run: cargo fuzz build --dev
     | |                                 ^
     | |                                 |
     | |_________________________________this job
@@ -164,15 +192,15 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/main.yml:117:3
+   --> .github/workflows/main.yml:126:3
     |
-117 | /   miri:
-118 | |     name: Miri
-119 | |     runs-on: ubuntu-latest
-120 | |     steps:
+126 | /   miri:
+127 | |     name: Miri
+128 | |     runs-on: ubuntu-latest
+129 | |     steps:
 ...   |
-131 | |       env:
-132 | |         MIRIFLAGS: -Zmiri-tree-borrows
+140 | |       env:
+141 | |         MIRIFLAGS: -Zmiri-tree-borrows
     | |                                       ^
     | |                                       |
     | |_______________________________________this job
@@ -319,9 +347,19 @@ error[unpinned-uses]: unpinned action reference
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/main.yml:121:13
+   --> .github/workflows/main.yml:120:13
     |
-121 |     - uses: actions/checkout@v4
+120 |     - uses: actions/checkout@v4
+    |             ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |
+    = note: audit confidence → High
+    = note: this finding has an auto-fix
+    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+   --> .github/workflows/main.yml:130:13
+    |
+130 |     - uses: actions/checkout@v4
     |             ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
@@ -343,4 +381,4 @@ warning[excessive-permissions]: overly broad permissions
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
-28 findings: 0 informational, 7 low, 14 medium, 7 high
+31 findings: 0 informational, 7 low, 16 medium, 8 high

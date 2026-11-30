@@ -1,19 +1,3 @@
-help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/autopublish.yaml:22:9
-   |
-22 |         - name: Checkout repository
-   |  _________^
-23 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-24 | |         with:
-25 | |           fetch-depth: 0
-26 | |
-27 | |       # https://github.com/jlumbroso/free-disk-space/blob/main/action.yml
-   | |_________________________________________________________________________^ does not set persist-credentials: false
-   |
-   = note: audit confidence → Low
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
 warning[excessive-permissions]: overly broad permissions
   --> .github/workflows/autopublish.yaml:1:1
    |
@@ -21,8 +5,8 @@ warning[excessive-permissions]: overly broad permissions
  2 | | on:
  3 | |   workflow_dispatch: # We can add version input when 1.0 is released and scheduled releases are removed
 ...  |
-67 | |           find crates/rust-analyzer -type f -name '*.rs' -exec sed -i 's/rust_analyzer/ra_ap_rust_analyzer/g' {} +
-68 | |           cargo workspaces publish --yes --force '*' --exact --no-git-commit --allow-dirty --skip-published custom 0.0.$(($RUN_NUMBER + 133))
+68 | |           find crates/rust-analyzer -type f -name '*.rs' -exec sed -i 's/rust_analyzer/ra_ap_rust_analyzer/g' {} +
+69 | |           cargo workspaces publish --yes --force '*' --exact --no-git-commit --allow-dirty --skip-published custom 0.0.$(($RUN_NUMBER + 133))
    | |______________________________________________________________________________________________________________________________________________^ default permissions used due to no permissions: block
    |
    = note: audit confidence → Medium
@@ -37,133 +21,6 @@ help[undocumented-permissions]: permissions without explanatory comments
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#undocumented-permissions
 
-help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/ci.yaml:33:9
-   |
-33 |       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
-   |
-   = note: audit confidence → Low
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/ci.yaml:51:9
-   |
-51 |         - name: Checkout repository
-   |  _________^
-52 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-53 | |         with:
-54 | |           ref: ${{ github.event.pull_request.head.sha }}
-   | |________________________________________________________^ does not set persist-credentials: false
-   |
-   = note: audit confidence → Low
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/ci.yaml:94:9
-   |
-94 |         - name: Checkout repository
-   |  _________^
-95 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-96 | |         with:
-97 | |           ref: ${{ github.event.pull_request.head.sha }}
-   | |________________________________________________________^ does not set persist-credentials: false
-   |
-   = note: audit confidence → Low
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yaml:146:9
-    |
-146 |         - name: Checkout repository
-    |  _________^
-147 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-    | |________________________________________________________________________________^ does not set persist-credentials: false
-    |
-    = note: audit confidence → Low
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yaml:174:9
-    |
-174 |         - name: Checkout repository
-    |  _________^
-175 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-    | |________________________________________________________________________________^ does not set persist-credentials: false
-    |
-    = note: audit confidence → Low
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yaml:190:9
-    |
-190 |         - name: Checkout repository
-    |  _________^
-191 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-192 | |
-193 | |       # Note that clippy output is currently dependent on whether rust-src is installed,
-194 | |       # https://github.com/rust-lang/rust-clippy/issues/14625
-    | |_____________________________________________________________^ does not set persist-credentials: false
-    |
-    = note: audit confidence → Low
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yaml:212:9
-    |
-212 |         - name: Checkout repository
-    |  _________^
-213 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-    | |________________________________________________________________________________^ does not set persist-credentials: false
-    |
-    = note: audit confidence → Low
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yaml:242:9
-    |
-242 |         - name: Checkout repository
-    |  _________^
-243 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-    | |________________________________________________________________________________^ does not set persist-credentials: false
-    |
-    = note: audit confidence → Low
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yaml:270:9
-    |
-270 |         - name: Checkout repository
-    |  _________^
-271 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-    | |________________________________________________________________________________^ does not set persist-credentials: false
-    |
-    = note: audit confidence → Low
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yaml:329:9
-    |
-329 |         - name: Checkout repository
-    |  _________^
-330 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-331 | |         with:
-332 | |           ref: ${{ github.event.pull_request.head.sha }}
-    | |________________________________________________________^ does not set persist-credentials: false
-    |
-    = note: audit confidence → Low
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
 warning[excessive-permissions]: overly broad permissions
    --> .github/workflows/ci.yaml:4:1
     |
@@ -172,23 +29,23 @@ warning[excessive-permissions]: overly broad permissions
   6 | |   pull_request:
   7 | |   merge_group:
 ...   |
-382 | |           -H "X-GitHub-Api-Version: 2022-11-28" \
-383 | |           https://api.github.com/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/cancel
-    | |_________________________________________________________________________________________________________^ default permissions used due to no permissions: block
+413 | |           JSON_NEEDS: ${{ toJson(needs) }}
+414 | |           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    | |____________________________________________________^ default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-  --> .github/workflows/ci.yaml:41:3
+  --> .github/workflows/ci.yaml:43:3
    |
-41 | /   proc-macro-srv:
-42 | |     if: github.repository == 'rust-lang/rust-analyzer'
-43 | |     name: proc-macro-srv
-44 | |     runs-on: ${{ matrix.os }}
+43 | /   proc-macro-srv:
+44 | |     if: github.repository == 'rust-lang/rust-analyzer'
+45 | |     name: proc-macro-srv
+46 | |     runs-on: ${{ matrix.os }}
 ...  |
-78 | |       - name: Check salsa dependency
-79 | |         run: "! (cargo tree -p proc-macro-srv-cli -p proc-macro-srv -p proc-macro-srv-cli -p proc-macro-api -i salsa)"
+84 | |       - name: Check salsa dependency
+85 | |         run: "! (cargo tree -p proc-macro-srv-cli -p proc-macro-srv -p proc-macro-srv-cli -p proc-macro-api -i salsa)"
    | |                                                                                                                      ^
    | |                                                                                                                      |
    | |______________________________________________________________________________________________________________________this job
@@ -198,15 +55,15 @@ warning[excessive-permissions]: overly broad permissions
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:81:3
+   --> .github/workflows/ci.yaml:87:3
     |
- 81 | /   rust:
- 82 | |     if: github.repository == 'rust-lang/rust-analyzer'
- 83 | |     name: Rust
- 84 | |     runs-on: ${{ matrix.os }}
+ 87 | /   rust:
+ 88 | |     if: github.repository == 'rust-lang/rust-analyzer'
+ 89 | |     name: Rust
+ 90 | |     runs-on: ${{ matrix.os }}
 ...   |
-136 | |       - name: Run cargo-machete
-137 | |         run: cargo machete
+143 | |       - name: Run cargo-machete
+144 | |         run: cargo machete
     | |                          ^
     | |                          |
     | |__________________________this job
@@ -216,15 +73,15 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:139:3
+   --> .github/workflows/ci.yaml:146:3
     |
-139 | /   analysis-stats:
-140 | |     if: github.repository == 'rust-lang/rust-analyzer'
-141 | |     runs-on: ubuntu-latest
-142 | |     env:
+146 | /   analysis-stats:
+147 | |     if: github.repository == 'rust-lang/rust-analyzer'
+148 | |     runs-on: ubuntu-latest
+149 | |     env:
 ...   |
-166 | |       - name: sysroot/lib/rustlib/src/rust/library/
-167 | |         run: ./target/debug/rust-analyzer analysis-stats --with-deps --no-sysroot --no-test $(rustc --print sysroot)/lib/rustlib/src/rust/library/ -q
+175 | |       - name: sysroot/lib/rustlib/src/rust/library/
+176 | |         run: ./target/debug/rust-analyzer analysis-stats --with-deps --no-sysroot --no-test $(rustc --print sysroot)/lib/rustlib/src/rust/library/ -q
     | |                                                                                                                                                     ^
     | |                                                                                                                                                     |
     | |_____________________________________________________________________________________________________________________________________________________this job
@@ -234,13 +91,13 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:169:3
+   --> .github/workflows/ci.yaml:178:3
     |
-169 | /   rustfmt:
-170 | |     if: github.repository == 'rust-lang/rust-analyzer'
-171 | |     runs-on: ubuntu-latest
+178 | /   rustfmt:
+179 | |     if: github.repository == 'rust-lang/rust-analyzer'
+180 | |     runs-on: ubuntu-latest
 ...   |
-183 | |       - run: cargo fmt -- --check
+194 | |       - run: cargo fmt -- --check
     | |                                 ^
     | |                                 |
     | |_________________________________this job
@@ -250,13 +107,13 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:185:3
+   --> .github/workflows/ci.yaml:196:3
     |
-185 | /   clippy:
-186 | |     if: github.repository == 'rust-lang/rust-analyzer'
-187 | |     runs-on: ubuntu-latest
+196 | /   clippy:
+197 | |     if: github.repository == 'rust-lang/rust-analyzer'
+198 | |     runs-on: ubuntu-latest
 ...   |
-205 | |       - run: cargo clippy --all-targets -- -D clippy::disallowed_macros -D clippy::dbg_macro -D clippy::todo -D clippy::print_stdout -D clippy::print_stderr
+218 | |       - run: cargo clippy --all-targets -- -D clippy::disallowed_macros -D clippy::dbg_macro -D clippy::todo -D clippy::print_stdout -D clippy::print_stderr
     | |                                                                                                                                                            ^
     | |                                                                                                                                                            |
     | |____________________________________________________________________________________________________________________________________________________________this job
@@ -266,13 +123,13 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:207:3
+   --> .github/workflows/ci.yaml:220:3
     |
-207 | /   miri:
-208 | |     if: github.repository == 'rust-lang/rust-analyzer'
-209 | |     runs-on: ubuntu-latest
+220 | /   miri:
+221 | |     if: github.repository == 'rust-lang/rust-analyzer'
+222 | |     runs-on: ubuntu-latest
 ...   |
-226 | |   # Weird targets to catch non-portable code
+241 | |   # Weird targets to catch non-portable code
     | |                                            ^
     | |                                            |
     | |____________________________________________this job
@@ -282,33 +139,33 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:227:3
+   --> .github/workflows/ci.yaml:242:3
     |
-227 | /   rust-cross:
-228 | |     if: github.repository == 'rust-lang/rust-analyzer'
-229 | |     name: Rust Cross
-230 | |     runs-on: ubuntu-latest
+242 | /   rust-cross:
+243 | |     if: github.repository == 'rust-lang/rust-analyzer'
+244 | |     name: Rust Cross
+245 | |     runs-on: ubuntu-latest
 ...   |
-255 | |       - run: cargo check --target=${{ matrix.target }} --all-targets
-256 | |         if: ${{ !matrix.ide-only }}
-    | |                                   ^
-    | |                                   |
-    | |___________________________________this job
-    |                                     default permissions used due to no permissions: block
+278 | |         env:
+279 | |           TARGET: ${{ matrix.target }}
+    | |                                      ^
+    | |                                      |
+    | |______________________________________this job
+    |                                        default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:258:3
+   --> .github/workflows/ci.yaml:281:3
     |
-258 | /   typescript:
-259 | |     needs: changes
-260 | |     if: github.repository == 'rust-lang/rust-analyzer' && needs.changes.outputs.typescript == 'true'
-261 | |     name: TypeScript
+281 | /   typescript:
+282 | |     needs: changes
+283 | |     if: github.repository == 'rust-lang/rust-analyzer' && needs.changes.outputs.typescript == 'true'
+284 | |     name: TypeScript
 ...   |
-315 | |       - run: npm run package --scripts-prepend-node-path
-316 | |         working-directory: ./editors/code
+340 | |       - run: npm run package --scripts-prepend-node-path
+341 | |         working-directory: ./editors/code
     | |                                         ^
     | |                                         |
     | |_________________________________________this job
@@ -318,15 +175,15 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:318:3
+   --> .github/workflows/ci.yaml:343:3
     |
-318 | /   typo-check:
-319 | |     name: Typo Check
-320 | |     runs-on: ubuntu-latest
-321 | |     timeout-minutes: 10
+343 | /   typo-check:
+344 | |     name: Typo Check
+345 | |     runs-on: ubuntu-latest
+346 | |     timeout-minutes: 10
 ...   |
-334 | |       - name: check for typos
-335 | |         run: typos
+360 | |       - name: check for typos
+361 | |         run: typos
     | |                  ^
     | |                  |
     | |__________________this job
@@ -336,141 +193,40 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:337:3
+   --> .github/workflows/ci.yaml:363:3
     |
-337 | /   conclusion:
-338 | |     needs:
-339 | |       [
-340 | |         rust,
+363 | /   conclusion:
+364 | |     needs:
+365 | |       [
+366 | |         rust,
 ...   |
-364 | |           # Check if all jobs that we depend on (in the needs array) were successful (or have been skipped).
-365 | |           jq --exit-status 'all(.result == "success" or .result == "skipped")' <<< '${{ toJson(needs) }}'
-    | |                                                                                                         ^
-    | |                                                                                                         |
-    | |_________________________________________________________________________________________________________this job
-    |                                                                                                           default permissions used due to no permissions: block
+392 | |         env:
+393 | |           JSON_NEEDS: ${{ toJson(needs) }}
+    | |                                          ^
+    | |                                          |
+    | |__________________________________________this job
+    |                                            default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:367:3
+   --> .github/workflows/ci.yaml:395:3
     |
-367 | /   cancel-if-matrix-failed:
-368 | |     needs: rust
-369 | |     if: ${{ always() }}
-370 | |     runs-on: ubuntu-latest
+395 | /   cancel-if-matrix-failed:
+396 | |     needs: rust
+397 | |     if: ${{ always() }}
+398 | |     runs-on: ubuntu-latest
 ...   |
-382 | |           -H "X-GitHub-Api-Version: 2022-11-28" \
-383 | |           https://api.github.com/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/cancel
-    | |                                                                                                         ^
-    | |                                                                                                         |
-    | |_________________________________________________________________________________________________________this job
-    |                                                                                                           default permissions used due to no permissions: block
+413 | |           JSON_NEEDS: ${{ toJson(needs) }}
+414 | |           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    | |                                                    ^
+    | |                                                    |
+    | |____________________________________________________this job
+    |                                                      default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/ci.yaml:248:33
-    |
-246 |         run: |
-    |         --- this run block
-247 |           rustup update --no-self-update stable
-248 |           rustup target add ${{ matrix.target }}
-    |                                 ^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/ci.yaml:253:39
-    |
-253 |       - run: cargo check --target=${{ matrix.target }} --all-targets -p ide
-    |         --- this run block            ^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/ci.yaml:255:39
-    |
-255 |       - run: cargo check --target=${{ matrix.target }} --all-targets
-    |         --- this run block            ^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-info[template-injection]: code injection via template expansion
-   --> .github/workflows/ci.yaml:363:33
-    |
-361 |         run: |
-    |         --- this run block
-362 |           # Print the dependent jobs to see them in the CI log
-363 |           jq -C <<< '${{ toJson(needs) }}'
-    |                                 ^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → Low
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-info[template-injection]: code injection via template expansion
-   --> .github/workflows/ci.yaml:365:96
-    |
-361 |         run: |
-    |         --- this run block
-...
-365 |           jq --exit-status 'all(.result == "success" or .result == "skipped")' <<< '${{ toJson(needs) }}'
-    |                                                                                                ^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → Low
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-info[template-injection]: code injection via template expansion
-   --> .github/workflows/ci.yaml:374:99
-    |
-373 |         run: |
-    |         --- this run block
-374 |           if jq --exit-status 'all(.result == "success" or .result == "skipped")' <<< '${{ toJson(needs) }}'; then
-    |                                                                                                   ^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → Low
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/ci.yaml:381:41
-    |
-373 |         run: |
-    |         --- this run block
-...
-381 |           -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
-    |                                         ^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/ci.yaml:383:44
-    |
-373 |         run: |
-    |         --- this run block
-...
-383 |           https://api.github.com/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/cancel
-    |                                            ^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/ci.yaml:383:82
-    |
-373 |         run: |
-    |         --- this run block
-...
-383 |           https://api.github.com/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/cancel
-    |                                                                                  ^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[undocumented-permissions]: permissions without explanatory comments
   --> .github/workflows/ci.yaml:29:7
@@ -481,16 +237,6 @@ help[undocumented-permissions]: permissions without explanatory comments
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#undocumented-permissions
 
-help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/coverage.yaml:18:9
-   |
-18 |       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
-   |
-   = note: audit confidence → Low
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
 warning[excessive-permissions]: overly broad permissions
   --> .github/workflows/coverage.yaml:1:1
    |
@@ -498,8 +244,8 @@ warning[excessive-permissions]: overly broad permissions
  2 | |
  3 | | on: [pull_request, push]
 ...  |
-45 | |           token: ${{ secrets.CODECOV_TOKEN }}
-46 | |           verbose: true
+47 | |           token: ${{ secrets.CODECOV_TOKEN }}
+48 | |           verbose: true
    | |________________________^ default permissions used due to no permissions: block
    |
    = note: audit confidence → Medium
@@ -513,8 +259,8 @@ warning[excessive-permissions]: overly broad permissions
 15 | |     env:
 16 | |       RUSTC_BOOTSTRAP: 1
 ...  |
-45 | |           token: ${{ secrets.CODECOV_TOKEN }}
-46 | |           verbose: true
+47 | |           token: ${{ secrets.CODECOV_TOKEN }}
+48 | |           verbose: true
    | |                        ^
    | |                        |
    | |________________________this job
@@ -522,21 +268,6 @@ warning[excessive-permissions]: overly broad permissions
    |
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/fuzz.yml:29:9
-   |
-29 |         - name: Checkout repository
-   |  _________^
-30 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-31 | |         with:
-32 | |           ref: ${{ github.event.pull_request.head.sha }}
-33 | |           fetch-depth: 1
-   | |________________________^ does not set persist-credentials: false
-   |
-   = note: audit confidence → Low
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[excessive-permissions]: overly broad permissions
   --> .github/workflows/fuzz.yml:1:1
@@ -546,8 +277,8 @@ warning[excessive-permissions]: overly broad permissions
  3 | |   schedule:
  4 | |     # Once a week
 ...  |
-42 | |           cd crates/syntax
-43 | |           cargo +nightly fuzz build
+43 | |           cd crates/syntax
+44 | |           cargo +nightly fuzz build
    | |____________________________________^ default permissions used due to no permissions: block
    |
    = note: audit confidence → Medium
@@ -561,8 +292,8 @@ warning[excessive-permissions]: overly broad permissions
 23 | |     name: Rust
 24 | |     runs-on: ubuntu-latest
 ...  |
-42 | |           cd crates/syntax
-43 | |           cargo +nightly fuzz build
+43 | |           cd crates/syntax
+44 | |           cargo +nightly fuzz build
    | |                                    ^
    | |                                    |
    | |____________________________________this job
@@ -570,42 +301,6 @@ warning[excessive-permissions]: overly broad permissions
    |
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/metrics.yaml:25:9
-   |
-25 |         - name: Checkout repository
-   |  _________^
-26 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-   | |________________________________________________________________________________^ does not set persist-credentials: false
-   |
-   = note: audit confidence → Low
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/metrics.yaml:68:9
-   |
-68 |         - name: Checkout repository
-   |  _________^
-69 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-   | |________________________________________________________________________________^ does not set persist-credentials: false
-   |
-   = note: audit confidence → Low
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/metrics.yaml:91:9
-   |
-91 |         - name: Checkout repository
-   |  _________^
-92 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-   | |________________________________________________________________________________^ does not set persist-credentials: false
-   |
-   = note: audit confidence → Low
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[excessive-permissions]: overly broad permissions
    --> .github/workflows/metrics.yaml:1:1
@@ -615,9 +310,9 @@ warning[excessive-permissions]: overly broad permissions
   3 | |   push:
   4 | |     branches:
 ...   |
-111 | |           git -c user.name=Bot -c user.email=dummy@example.com commit --message 📈
-112 | |           git push origin master
-    | |_________________________________^ default permissions used due to no permissions: block
+121 | |         env:
+122 | |           METRICS_DEPLOY_KEY: ${{ secrets.METRICS_DEPLOY_KEY }}
+    | |________________________________________________________________^ default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
@@ -629,8 +324,8 @@ warning[excessive-permissions]: overly broad permissions
 15 | |     if: github.repository == 'rust-lang/rust-analyzer'
 16 | |     runs-on: ubuntu-latest
 ...  |
-51 | |           path: target/build.json
-52 | |           if-no-files-found: error
+53 | |           path: target/build.json
+54 | |           if-no-files-found: error
    | |                                  ^
    | |                                  |
    | |__________________________________this job
@@ -640,15 +335,15 @@ warning[excessive-permissions]: overly broad permissions
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-  --> .github/workflows/metrics.yaml:54:3
+  --> .github/workflows/metrics.yaml:56:3
    |
-54 | /   other_metrics:
-55 | |     strategy:
-56 | |       matrix:
-57 | |         names: [self, ripgrep-13.0.0, webrender-2022, diesel-1.4.8, hyper-0.14.18]
+56 | /   other_metrics:
+57 | |     strategy:
+58 | |       matrix:
+59 | |         names: [self, ripgrep-13.0.0, webrender-2022, diesel-1.4.8, hyper-0.14.18]
 ...  |
-84 | |           path: target/${{ matrix.names }}.json
-85 | |           if-no-files-found: error
+90 | |           path: target/${{ matrix.names }}.json
+91 | |           if-no-files-found: error
    | |                                  ^
    | |                                  |
    | |__________________________________this job
@@ -658,57 +353,22 @@ warning[excessive-permissions]: overly broad permissions
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/metrics.yaml:87:3
+   --> .github/workflows/metrics.yaml:93:3
     |
- 87 | /   generate_final_metrics:
- 88 | |     runs-on: ubuntu-latest
- 89 | |     needs: [build_metrics, other_metrics]
- 90 | |     steps:
+ 93 | /   generate_final_metrics:
+ 94 | |     runs-on: ubuntu-latest
+ 95 | |     needs: [build_metrics, other_metrics]
+ 96 | |     steps:
 ...   |
-111 | |           git -c user.name=Bot -c user.email=dummy@example.com commit --message 📈
-112 | |           git push origin master
-    | |                                 ^
-    | |                                 |
-    | |_________________________________this job
-    |                                   default permissions used due to no permissions: block
+121 | |         env:
+122 | |           METRICS_DEPLOY_KEY: ${{ secrets.METRICS_DEPLOY_KEY }}
+    | |                                                                ^
+    | |                                                                |
+    | |________________________________________________________________this job
+    |                                                                  default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
-
-help[template-injection]: code injection via template expansion
-  --> .github/workflows/metrics.yaml:78:39
-   |
-78 |         run: cargo xtask metrics "${{ matrix.names }}"
-   |         --- this run block            ^^^^^^^^^^^^ may expand into attacker-controllable code
-   |
-   = note: audit confidence → High
-   = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/metrics.yaml:103:21
-    |
-101 |         run: |
-    |         --- this run block
-102 |           mkdir ~/.ssh
-103 |           echo "${{ secrets.METRICS_DEPLOY_KEY }}" > ~/.ssh/id_ed25519
-    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/publish-libs.yaml:20:9
-   |
-20 |         - name: Checkout repository
-   |  _________^
-21 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-22 | |         with:
-23 | |           fetch-depth: 0
-   | |________________________^ does not set persist-credentials: false
-   |
-   = note: audit confidence → Low
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[excessive-permissions]: overly broad permissions
   --> .github/workflows/publish-libs.yaml:1:1
@@ -718,8 +378,8 @@ warning[excessive-permissions]: overly broad permissions
  3 | |   workflow_dispatch:
  4 | |   push:
 ...  |
-42 | |           sed -i 's|^members = .*$|members = ["lib/*"]|' Cargo.toml
-43 | |           cargo workspaces publish --yes --exact --from-git --no-git-commit --allow-dirty
+43 | |           sed -i 's|^members = .*$|members = ["lib/*"]|' Cargo.toml
+44 | |           cargo workspaces publish --yes --exact --from-git --no-git-commit --allow-dirty
    | |__________________________________________________________________________________________^ default permissions used due to no permissions: block
    |
    = note: audit confidence → Medium
@@ -734,258 +394,26 @@ help[undocumented-permissions]: permissions without explanatory comments
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#undocumented-permissions
 
-help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/release.yaml:82:9
-   |
-82 |         - name: Checkout repository
-   |  _________^
-83 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-84 | |         with:
-85 | |           fetch-depth: ${{ env.FETCH_DEPTH }}
-   | |_____________________________________________^ does not set persist-credentials: false
-   |
-   = note: audit confidence → Low
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/release.yaml:174:9
-    |
-174 |         - name: Checkout repository
-    |  _________^
-175 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-176 | |         with:
-177 | |           fetch-depth: ${{ env.FETCH_DEPTH }}
-    | |_____________________________________________^ does not set persist-credentials: false
-    |
-    = note: audit confidence → Low
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/release.yaml:210:9
-    |
-210 |         - name: Checkout repository
-    |  _________^
-211 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-212 | |         with:
-213 | |           fetch-depth: ${{ env.FETCH_DEPTH }}
-    | |_____________________________________________^ does not set persist-credentials: false
-    |
-    = note: audit confidence → Low
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/release.yaml:273:9
-    |
-273 |         - name: Checkout repository
-    |  _________^
-274 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-275 | |         with:
-276 | |           fetch-depth: ${{ env.FETCH_DEPTH }}
-    | |_____________________________________________^ does not set persist-credentials: false
-    |
-    = note: audit confidence → Low
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/release.yaml:111:45
-    |
-108 |         run: |
-    |         --- this run block
-...
-111 |           rustup component add rust-src ${{ matrix.pgo && 'llvm-tools' || '' }}
-    |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/release.yaml:112:33
-    |
-108 |         run: |
-    |         --- this run block
-...
-112 |           rustup target add ${{ matrix.target }}
-    |                                 ^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/release.yaml:115:58
-    |
-115 | ...   run: cargo xtask dist --client-patch-version ${{ github.run_number }} ${{ env.ALLOCATOR_FLAG }} ${{ matrix.pgo && format('--p...
-    |       --- this run block                               ^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/release.yaml:115:83
-    |
-115 |         run: cargo xtask dist --client-patch-version ${{ github.run_number }} ${{ env.ALLOCATOR_FLAG }} ${{ matrix.pgo && format('-...
-    |         --- this run block                                                        ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/release.yaml:115:109
-    |
-115 | ...   run: cargo xtask dist --client-patch-version ${{ github.run_number }} ${{ env.ALLOCATOR_FLAG }} ${{ matrix.pgo && format('--pgo {0}', matrix.pgo) || ''}}
-    |       --- this run block                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/release.yaml:122:64
-    |
-122 |         run: npx vsce package -o "../../dist/rust-analyzer-${{ matrix.code-target }}.vsix" --target ${{ matrix.code-target }}
-    |         --- this run block                                     ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/release.yaml:122:105
-    |
-122 |         run: npx vsce package -o "../../dist/rust-analyzer-${{ matrix.code-target }}.vsix" --target ${{ matrix.code-target }}
-    |         --- this run block                                                                              ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/release.yaml:127:64
-    |
-127 | ...   run: npx vsce package -o "../../dist/rust-analyzer-${{ matrix.code-target }}.vsix" --target ${{ matrix.code-target }} --pre-r...
-    |       --- this run block                                     ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/release.yaml:127:105
-    |
-127 |         run: npx vsce package -o "../../dist/rust-analyzer-${{ matrix.code-target }}.vsix" --target ${{ matrix.code-target }} --pre...
-    |         --- this run block                                                                              ^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/release.yaml:143:25
-    |
-143 |         run: target/${{ matrix.target }}/release/rust-analyzer analysis-stats . -q
-    |         ---             ^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |         |
-    |         this run block
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/release.yaml:149:25
-    |
-149 | ...   run: target/${{ matrix.target }}/release/rust-analyzer analysis-stats --with-deps --no-sysroot --no-test $(rustc --print sysr...
-    |       ---             ^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |       |
-    |       this run block
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/release.yaml:180:58
-    |
-180 |         run: cargo xtask dist --client-patch-version ${{ github.run_number }} --jemalloc
-    |         --- this run block                               ^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-error[template-injection]: code injection via template expansion
-   --> .github/workflows/release.yaml:217:21
-    |
-216 |         run: |
-    |         --- this run block
-217 |           if [ "${{ github.ref }}" = "refs/heads/release" ]; then
-    |                     ^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = note: this finding has an auto-fix
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/release.yaml:290:22
-    |
-290 | ...   run: npx ${{ matrix.cmd }} publish --skip-duplicate ${{ matrix.authentication }} --packagePath ../../dist/rust-analyzer-*.vsi...
-    |       ---          ^^^^^^^^^^ may expand into attacker-controllable code
-    |       |
-    |       this run block
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/release.yaml:290:65
-    |
-290 | ...   run: npx ${{ matrix.cmd }} publish --skip-duplicate ${{ matrix.authentication }} --packagePath ../../dist/rust-analyzer-*.vsi...
-    |       --- this run block                                      ^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
-help[template-injection]: code injection via template expansion
-   --> .github/workflows/release.yaml:290:140
-    |
-290 | ...   run: npx ${{ matrix.cmd }} publish --skip-duplicate ${{ matrix.authentication }} --packagePath ../../dist/rust-analyzer-*.vsix ${{ github.ref != 'refs/heads/release' && '--pre-release' || '' }}
-    |       --- this run block                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
-    |
-    = note: audit confidence → High
-    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
-
 help[undocumented-permissions]: permissions without explanatory comments
-   --> .github/workflows/release.yaml:207:7
+   --> .github/workflows/release.yaml:218:7
     |
-207 |       contents: write
+218 |       contents: write
     |       ^^^^^^^^^^^^^^^ needs an explanatory comment
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#undocumented-permissions
 
 help[undocumented-permissions]: permissions without explanatory comments
-   --> .github/workflows/release.yaml:258:7
+   --> .github/workflows/release.yaml:270:7
     |
-258 |       id-token: write
+270 |       id-token: write
     |       ^^^^^^^^^^^^^^^ needs an explanatory comment
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#undocumented-permissions
 
 error[cache-poisoning]: runtime artifacts potentially vulnerable to a cache poisoning attack
-  --> .github/workflows/release.yaml:97:9
-   |
- 2 | / on:
- 3 | |   schedule:
- 4 | |     - cron: "0 0 * * *" # midnight UTC
-...  |
-10 | |       - release
-11 | |       - trigger-nightly
-   | |_______________________- generally used when publishing artifacts generated at runtime
-...
-97 |           uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
-   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ omitting `package-manager-cache` enables caching
-   |
-   = note: audit confidence → Low
-   = help: audit documentation → https://docs.zizmor.sh/audits/#cache-poisoning
-
-error[cache-poisoning]: runtime artifacts potentially vulnerable to a cache poisoning attack
-   --> .github/workflows/release.yaml:269:9
+   --> .github/workflows/release.yaml:103:9
     |
   2 | / on:
   3 | |   schedule:
@@ -995,7 +423,24 @@ error[cache-poisoning]: runtime artifacts potentially vulnerable to a cache pois
  11 | |       - trigger-nightly
     | |_______________________- generally used when publishing artifacts generated at runtime
 ...
-269 |           uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+103 |           uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ omitting `package-manager-cache` enables caching
+    |
+    = note: audit confidence → Low
+    = help: audit documentation → https://docs.zizmor.sh/audits/#cache-poisoning
+
+error[cache-poisoning]: runtime artifacts potentially vulnerable to a cache poisoning attack
+   --> .github/workflows/release.yaml:281:9
+    |
+  2 | / on:
+  3 | |   schedule:
+  4 | |     - cron: "0 0 * * *" # midnight UTC
+...   |
+ 10 | |       - release
+ 11 | |       - trigger-nightly
+    | |_______________________- generally used when publishing artifacts generated at runtime
+...
+281 |           uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ omitting `package-manager-cache` enables caching
     |
     = note: audit confidence → Low
@@ -1047,9 +492,9 @@ error[unpinned-images]: unpinned image references
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-images
 
 error[unpinned-images]: unpinned image references
-   --> .github/workflows/release.yaml:166:7
+   --> .github/workflows/release.yaml:176:7
     |
-166 |       image: rust:alpine
+176 |       image: rust:alpine
     |       ^^^^^^^^^^^^^^^^^^ container image is not pinned to a SHA256 hash
     |
     = note: audit confidence → High
@@ -1088,18 +533,6 @@ warning[excessive-permissions]: overly broad permissions
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
-help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/rustdoc.yaml:23:9
-   |
-23 |         - name: Checkout repository
-   |  _________^
-24 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-   | |________________________________________________________________________________^ does not set persist-credentials: false
-   |
-   = note: audit confidence → Low
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
-
 warning[excessive-permissions]: overly broad permissions
   --> .github/workflows/rustdoc.yaml:1:1
    |
@@ -1108,8 +541,8 @@ warning[excessive-permissions]: overly broad permissions
  3 | |   push:
  4 | |     branches:
 ...  |
-38 | |           publish_dir: ./target/doc
-39 | |           force_orphan: true
+40 | |           publish_dir: ./target/doc
+41 | |           force_orphan: true
    | |_____________________________^ default permissions used due to no permissions: block
    |
    = note: audit confidence → Medium
@@ -1122,8 +555,8 @@ warning[excessive-permissions]: overly broad permissions
 19 | |     if: github.repository == 'rust-lang/rust-analyzer'
 20 | |     runs-on: ubuntu-latest
 ...  |
-38 | |           publish_dir: ./target/doc
-39 | |           force_orphan: true
+40 | |           publish_dir: ./target/doc
+41 | |           force_orphan: true
    | |                             ^
    | |                             |
    | |_____________________________this job
@@ -1131,18 +564,6 @@ warning[excessive-permissions]: overly broad permissions
    |
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
-
-help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/update-generated.yml:20:9
-   |
-20 |         - name: Checkout repository
-   |  _________^
-21 | |         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-   | |________________________________________________________________________________^ does not set persist-credentials: false
-   |
-   = note: audit confidence → Low
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[excessive-permissions]: overly broad permissions
   --> .github/workflows/update-generated.yml:1:1
@@ -1152,8 +573,8 @@ warning[excessive-permissions]: overly broad permissions
  3 | | on:
  4 | |   workflow_dispatch:
 ...  |
-47 | |           body: "Weekly lint updates for `crates/ide-db/src/generated/lints.rs` and `crates/hir-ty/src/generated/target_features.r...
-48 | |           labels: "A-infra"
+49 | |           body: "Weekly lint updates for `crates/ide-db/src/generated/lints.rs` and `crates/hir-ty/src/generated/target_features.r...
+50 | |           labels: "A-infra"
    | |____________________________^ default permissions used due to no permissions: block
    |
    = note: audit confidence → Medium
@@ -1169,24 +590,24 @@ help[undocumented-permissions]: permissions without explanatory comments
    = help: audit documentation → https://docs.zizmor.sh/audits/#undocumented-permissions
 
 info[superfluous-actions]: action functionality is already included by the runner
-  --> .github/workflows/update-generated.yml:39:15
+  --> .github/workflows/update-generated.yml:41:15
    |
-38 |       - name: Submit PR
+40 |       - name: Submit PR
    |         --------------- this step
-39 |         uses: peter-evans/create-pull-request@c0f553fe549906ede9cf27b5156039d195d2ece0 # v8.1.0
+41 |         uses: peter-evans/create-pull-request@c0f553fe549906ede9cf27b5156039d195d2ece0 # v8.1.0
    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `gh pr create` in a script step
    |
    = note: audit confidence → Low
    = help: audit documentation → https://docs.zizmor.sh/audits/#superfluous-actions
 
 error[github-app]: dangerous use of GitHub App tokens
-  --> .github/workflows/update-generated.yml:32:15
+  --> .github/workflows/update-generated.yml:34:15
    |
-32 |       - uses: actions/create-github-app-token@f8d387b68d61c58ab83c6c016672934102569859 # v3.0.0
+34 |       - uses: actions/create-github-app-token@f8d387b68d61c58ab83c6c016672934102569859 # v3.0.0
    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ app token inherits blanket installation permissions
    |
    = note: audit confidence → High
    = tip: specify at least one `permission-<name>` input to limit the token's permissions
    = help: audit documentation → https://docs.zizmor.sh/audits/#github-app
 
-95 findings (1 ignored, 3 suppressed): 4 informational, 52 low, 27 medium, 8 high
+45 findings (1 ignored, 3 suppressed): 1 informational, 6 low, 27 medium, 7 high
