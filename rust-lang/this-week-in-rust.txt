@@ -30,15 +30,6 @@ help[template-injection]: code injection via template expansion
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
-error[excessive-permissions]: overly broad permissions
-  --> .github/workflows/comment-on-check-output.yml:13:3
-   |
-13 |   pull-requests: write
-   |   ^^^^^^^^^^^^^^^^^^^^ pull-requests: write is overly broad at the workflow level
-   |
-   = note: audit confidence → High
-   = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
-
 error[dangerous-triggers]: use of fundamentally insecure workflow trigger
  --> .github/workflows/comment-on-check-output.yml:7:3
   |
@@ -48,15 +39,4 @@ error[dangerous-triggers]: use of fundamentally insecure workflow trigger
   = note: audit confidence → Medium
   = help: audit documentation → https://docs.zizmor.sh/audits/#dangerous-triggers
 
-help[undocumented-permissions]: permissions without explanatory comments
-  --> .github/workflows/comment-on-check-output.yml:12:3
-   |
-12 |   actions: read
-   |   ^^^^^^^^^^^^^ needs an explanatory comment
-13 |   pull-requests: write
-   |   ^^^^^^^^^^^^^^^^^^^^ needs an explanatory comment
-   |
-   = note: audit confidence → High
-   = help: audit documentation → https://docs.zizmor.sh/audits/#undocumented-permissions
-
-6 findings: 0 informational, 4 low, 0 medium, 2 high
+4 findings: 0 informational, 3 low, 0 medium, 1 high

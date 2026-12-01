@@ -1,7 +1,7 @@
 help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/rust.yml:24:9
+  --> .github/workflows/rust.yml:25:9
    |
-24 |       - uses: actions/checkout@v7
+25 |       - uses: actions/checkout@v7
    |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
@@ -9,9 +9,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/rust.yml:30:9
+  --> .github/workflows/rust.yml:31:9
    |
-30 |       - uses: actions/checkout@v7
+31 |       - uses: actions/checkout@v7
    |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
@@ -19,9 +19,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/rust.yml:39:9
+  --> .github/workflows/rust.yml:40:9
    |
-39 |       - uses: actions/checkout@v7
+40 |       - uses: actions/checkout@v7
    |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
@@ -29,9 +29,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/rust.yml:48:9
+  --> .github/workflows/rust.yml:49:9
    |
-48 |       - uses: actions/checkout@v7
+49 |       - uses: actions/checkout@v7
    |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
@@ -39,9 +39,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/rust.yml:55:9
+  --> .github/workflows/rust.yml:56:9
    |
-55 |       - uses: actions/checkout@v7
+56 |       - uses: actions/checkout@v7
    |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
@@ -54,24 +54,24 @@ warning[excessive-permissions]: overly broad permissions
  1 | / name: Check
  2 | |
  3 | | on:
- 4 | |   push:
+ 4 | |   workflow_call:
 ...  |
-55 | |       - uses: actions/checkout@v7
-56 | |       - uses: rvben/rumdl@v0
+56 | |       - uses: actions/checkout@v7
+57 | |       - uses: rvben/rumdl@v0
    | |_____________________________^ default permissions used due to no permissions: block
    |
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-  --> .github/workflows/rust.yml:21:3
+  --> .github/workflows/rust.yml:22:3
    |
-21 | /   clippy:
-22 | |     runs-on: ubuntu-latest
-23 | |     steps:
-24 | |       - uses: actions/checkout@v7
-25 | |       - name: Clippy
-26 | |         run: cargo clippy -- --deny warnings
+22 | /   clippy:
+23 | |     runs-on: ubuntu-latest
+24 | |     steps:
+25 | |       - uses: actions/checkout@v7
+26 | |       - name: Clippy
+27 | |         run: cargo clippy -- --deny warnings
    | |                                            ^
    | |                                            |
    | |____________________________________________this job
@@ -81,14 +81,14 @@ warning[excessive-permissions]: overly broad permissions
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-  --> .github/workflows/rust.yml:27:3
+  --> .github/workflows/rust.yml:28:3
    |
-27 | /   fmt:
-28 | |     runs-on: ubuntu-latest
-29 | |     steps:
-30 | |       - uses: actions/checkout@v7
-31 | |       - name: rustfmt
-32 | |         run: cargo fmt --all --check
+28 | /   fmt:
+29 | |     runs-on: ubuntu-latest
+30 | |     steps:
+31 | |       - uses: actions/checkout@v7
+32 | |       - name: rustfmt
+33 | |         run: cargo fmt --all --check
    | |                                    ^
    | |                                    |
    | |____________________________________this job
@@ -98,15 +98,15 @@ warning[excessive-permissions]: overly broad permissions
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-  --> .github/workflows/rust.yml:33:3
+  --> .github/workflows/rust.yml:34:3
    |
-33 | /   test:
-34 | |     runs-on: ${{ matrix.os }}
-35 | |     strategy:
-36 | |       matrix:
+34 | /   test:
+35 | |     runs-on: ${{ matrix.os }}
+36 | |     strategy:
+37 | |       matrix:
 ...  |
-43 | |           RUST_BACKTRACE: 1
-44 | |         run: cargo test
+44 | |           RUST_BACKTRACE: 1
+45 | |         run: cargo test
    | |                       ^
    | |                       |
    | |_______________________this job
@@ -116,15 +116,15 @@ warning[excessive-permissions]: overly broad permissions
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-  --> .github/workflows/rust.yml:45:3
+  --> .github/workflows/rust.yml:46:3
    |
-45 | /   dev-check:
-46 | |     runs-on: ubuntu-latest
-47 | |     steps:
-48 | |       - uses: actions/checkout@v7
-49 | |       - uses: swatinem/rust-cache@v2
-50 | |       - name: rustlings dev check
-51 | |         run: cargo dev check --require-solutions
+46 | /   dev-check:
+47 | |     runs-on: ubuntu-latest
+48 | |     steps:
+49 | |       - uses: actions/checkout@v7
+50 | |       - uses: swatinem/rust-cache@v2
+51 | |       - name: rustlings dev check
+52 | |         run: cargo dev check --require-solutions
    | |                                                ^
    | |                                                |
    | |________________________________________________this job
@@ -134,13 +134,13 @@ warning[excessive-permissions]: overly broad permissions
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-  --> .github/workflows/rust.yml:52:3
+  --> .github/workflows/rust.yml:53:3
    |
-52 | /   rumdl:
-53 | |     runs-on: ubuntu-latest
-54 | |     steps:
-55 | |       - uses: actions/checkout@v7
-56 | |       - uses: rvben/rumdl@v0
+53 | /   rumdl:
+54 | |     runs-on: ubuntu-latest
+55 | |     steps:
+56 | |       - uses: actions/checkout@v7
+57 | |       - uses: rvben/rumdl@v0
    | |                             ^
    | |                             |
    | |_____________________________this job
@@ -150,9 +150,9 @@ warning[excessive-permissions]: overly broad permissions
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/rust.yml:24:15
+  --> .github/workflows/rust.yml:25:15
    |
-24 |       - uses: actions/checkout@v7
+25 |       - uses: actions/checkout@v7
    |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
@@ -160,19 +160,9 @@ error[unpinned-uses]: unpinned action reference
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/rust.yml:30:15
+  --> .github/workflows/rust.yml:31:15
    |
-30 |       - uses: actions/checkout@v7
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/rust.yml:39:15
-   |
-39 |       - uses: actions/checkout@v7
+31 |       - uses: actions/checkout@v7
    |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
@@ -182,18 +172,18 @@ error[unpinned-uses]: unpinned action reference
 error[unpinned-uses]: unpinned action reference
   --> .github/workflows/rust.yml:40:15
    |
-40 |       - uses: swatinem/rust-cache@v2
-   |               ^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+40 |       - uses: actions/checkout@v7
+   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/rust.yml:48:15
+  --> .github/workflows/rust.yml:41:15
    |
-48 |       - uses: actions/checkout@v7
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+41 |       - uses: swatinem/rust-cache@v2
+   |               ^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
@@ -202,18 +192,18 @@ error[unpinned-uses]: unpinned action reference
 error[unpinned-uses]: unpinned action reference
   --> .github/workflows/rust.yml:49:15
    |
-49 |       - uses: swatinem/rust-cache@v2
-   |               ^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+49 |       - uses: actions/checkout@v7
+   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/rust.yml:55:15
+  --> .github/workflows/rust.yml:50:15
    |
-55 |       - uses: actions/checkout@v7
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+50 |       - uses: swatinem/rust-cache@v2
+   |               ^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
@@ -222,7 +212,17 @@ error[unpinned-uses]: unpinned action reference
 error[unpinned-uses]: unpinned action reference
   --> .github/workflows/rust.yml:56:15
    |
-56 |       - uses: rvben/rumdl@v0
+56 |       - uses: actions/checkout@v7
+   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = note: this finding has an auto-fix
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/rust.yml:57:15
+   |
+57 |       - uses: rvben/rumdl@v0
    |               ^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
