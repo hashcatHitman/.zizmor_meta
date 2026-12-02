@@ -43,77 +43,77 @@ warning[excessive-permissions]: overly broad permissions
   3 | | on:
   4 | |   workflow_dispatch:
 ...   |
-122 | |           done
-123 | |
+123 | |           done
+124 | |
     | |_^ default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/mirror_stable.yml:116:44
+   --> .github/workflows/mirror_stable.yml:117:44
     |
-115 |         run: |
+116 |         run: |
     |         --- this run block
-116 |           ./crane copy "docker.io/rust:${{ matrix.name }}" "ghcr.io/${{ github.repository_owner }}/rust:${{ matrix.name }}"
+117 |           ./crane copy "docker.io/rust:${{ matrix.name }}" "ghcr.io/${{ github.repository_owner }}/rust:${{ matrix.name }}"
     |                                            ^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/mirror_stable.yml:116:73
+   --> .github/workflows/mirror_stable.yml:117:73
     |
-115 |         run: |
+116 |         run: |
     |         --- this run block
-116 |           ./crane copy "docker.io/rust:${{ matrix.name }}" "ghcr.io/${{ github.repository_owner }}/rust:${{ matrix.name }}"
+117 |           ./crane copy "docker.io/rust:${{ matrix.name }}" "ghcr.io/${{ github.repository_owner }}/rust:${{ matrix.name }}"
     |                                                                         ^^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/mirror_stable.yml:116:109
+   --> .github/workflows/mirror_stable.yml:117:109
     |
-115 |         run: |
+116 |         run: |
     |         --- this run block
-116 |           ./crane copy "docker.io/rust:${{ matrix.name }}" "ghcr.io/${{ github.repository_owner }}/rust:${{ matrix.name }}"
+117 |           ./crane copy "docker.io/rust:${{ matrix.name }}" "ghcr.io/${{ github.repository_owner }}/rust:${{ matrix.name }}"
     |                                                                                                             ^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/mirror_stable.yml:117:38
+   --> .github/workflows/mirror_stable.yml:118:38
     |
-115 |         run: |
+116 |         run: |
     |         --- this run block
-116 |           ./crane copy "docker.io/rust:${{ matrix.name }}" "ghcr.io/${{ github.repository_owner }}/rust:${{ matrix.name }}"
-117 |           readarray -t TAGS <<< "${{ matrix.tags }}"
+117 |           ./crane copy "docker.io/rust:${{ matrix.name }}" "ghcr.io/${{ github.repository_owner }}/rust:${{ matrix.name }}"
+118 |           readarray -t TAGS <<< "${{ matrix.tags }}"
     |                                      ^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/mirror_stable.yml:120:40
+   --> .github/workflows/mirror_stable.yml:121:40
     |
-115 |         run: |
+116 |         run: |
     |         --- this run block
 ...
-120 |               ./crane tag "ghcr.io/${{ github.repository_owner }}/rust:${{ matrix.name }}" "${tag}"
+121 |               ./crane tag "ghcr.io/${{ github.repository_owner }}/rust:${{ matrix.name }}" "${tag}"
     |                                        ^^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/mirror_stable.yml:120:76
+   --> .github/workflows/mirror_stable.yml:121:76
     |
-115 |         run: |
+116 |         run: |
     |         --- this run block
 ...
-120 |               ./crane tag "ghcr.io/${{ github.repository_owner }}/rust:${{ matrix.name }}" "${tag}"
+121 |               ./crane tag "ghcr.io/${{ github.repository_owner }}/rust:${{ matrix.name }}" "${tag}"
     |                                                                            ^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High

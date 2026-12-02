@@ -28,14 +28,14 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yml:330:9
+   --> .github/workflows/ci.yml:333:9
     |
-330 |         - name: checkout the source code
+333 |         - name: checkout the source code
     |  _________^
-331 | |         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-332 | |         with:
-333 | |           fetch-depth: 2
-334 | |       # Publish the toolstate if an auto build succeeds (just before push to the default branch)
+334 | |         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+335 | |         with:
+336 | |           fetch-depth: 2
+337 | |       # Publish the toolstate if an auto build succeeds (just before push to the default branch)
     | |________________________________________________________________________________________________^ does not set persist-credentials: false
     |
     = note: audit confidence → Low

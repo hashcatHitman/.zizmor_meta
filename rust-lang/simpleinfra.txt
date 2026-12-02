@@ -49,9 +49,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/main.yml:157:9
+   --> .github/workflows/main.yml:164:9
     |
-157 |       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+164 |       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -66,8 +66,8 @@ warning[excessive-permissions]: overly broad permissions
   3 | |     branches:
   4 | |       - master
 ...   |
-203 | |           # Check if all jobs that we depend on (in the needs array) were successful.
-204 | |           jq --exit-status 'all(.result == "success" or .result == "skipped")' <<< "$NEEDS"
+210 | |           # Check if all jobs that we depend on (in the needs array) were successful.
+211 | |           jq --exit-status 'all(.result == "success" or .result == "skipped")' <<< "$NEEDS"
     | |____________________________________________________________________________________________^ default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
@@ -153,44 +153,44 @@ warning[excessive-permissions]: overly broad permissions
 113 | |     runs-on: ubuntu-24.04
 114 | |     steps:
 ...   |
-120 | |         run: |
-121 | |           node --test terragrunt/modules/release-distribution/lambdas/doc-router/test.mjs
-    | |                                                                                         ^
-    | |                                                                                         |
-    | |_________________________________________________________________________________________this job
-    |                                                                                           default permissions used due to no permissions: block
+122 | |             terragrunt/modules/release-distribution/lambdas/doc-router/test.mjs \
+123 | |             terragrunt/modules/release-distribution/lambdas/static-router/test.mjs
+    | |                                                                                  ^
+    | |                                                                                  |
+    | |__________________________________________________________________________________this job
+    |                                                                                    default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/main.yml:123:3
+   --> .github/workflows/main.yml:125:3
     |
-123 | /   devcontainers:
-124 | |     name: devcontainers
-125 | |     runs-on: ubuntu-26.04
-126 | |     steps:
+125 | /   devcontainers:
+126 | |     name: devcontainers
+127 | |     runs-on: ubuntu-26.04
+128 | |     steps:
 ...   |
-146 | |               cargo --version
-147 | |             '
-    | |             ^
-    | |             |
-    | |_____________this job
-    |               default permissions used due to no permissions: block
+153 | |           npx --yes "@devcontainers/cli" exec --workspace-folder . \
+154 | |             terragrunt hcl fmt --check --diff --working-dir terragrunt
+    | |                                                                      ^
+    | |                                                                      |
+    | |______________________________________________________________________this job
+    |                                                                        default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/main.yml:149:3
+   --> .github/workflows/main.yml:156:3
     |
-149 | /   cargo-deny:
-150 | |     name: cargo-deny
-151 | |     runs-on: ubuntu-24.04
-152 | |     env:
+156 | /   cargo-deny:
+157 | |     name: cargo-deny
+158 | |     runs-on: ubuntu-24.04
+159 | |     env:
 ...   |
-183 | |   # Summary job for the merge queue.
-184 | |   # ALL THE PREVIOUS JOBS NEED TO BE ADDED TO THE `needs` SECTION OF THIS JOB!
+190 | |   # Summary job for the merge queue.
+191 | |   # ALL THE PREVIOUS JOBS NEED TO BE ADDED TO THE `needs` SECTION OF THIS JOB!
     | |                                                                              ^
     | |                                                                              |
     | |______________________________________________________________________________this job
@@ -200,15 +200,15 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/main.yml:185:3
+   --> .github/workflows/main.yml:192:3
     |
-185 | /   CI:
-186 | |     # Keep `name` matching the status check.
-187 | |     name: CI
-188 | |     needs: [ terraform, actions-js, javascript-tests, rust, fastly-workers, devcontainers, cargo-deny]
+192 | /   CI:
+193 | |     # Keep `name` matching the status check.
+194 | |     name: CI
+195 | |     needs: [ terraform, actions-js, javascript-tests, rust, fastly-workers, devcontainers, cargo-deny]
 ...   |
-203 | |           # Check if all jobs that we depend on (in the needs array) were successful.
-204 | |           jq --exit-status 'all(.result == "success" or .result == "skipped")' <<< "$NEEDS"
+210 | |           # Check if all jobs that we depend on (in the needs array) were successful.
+211 | |           jq --exit-status 'all(.result == "success" or .result == "skipped")' <<< "$NEEDS"
     | |                                                                                            ^
     | |                                                                                            |
     | |____________________________________________________________________________________________this job
