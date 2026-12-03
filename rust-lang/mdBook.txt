@@ -190,7 +190,7 @@ warning[excessive-permissions]: overly broad permissions
   --> .github/workflows/main.yml:63:3
    |
 63 | /   aarch64-cross-builds:
-64 | |     runs-on: ubuntu-22.04
+64 | |     runs-on: ubuntu-26.04
 65 | |     steps:
 66 | |     - uses: actions/checkout@v7
 ...  |
