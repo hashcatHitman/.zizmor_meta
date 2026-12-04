@@ -144,9 +144,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/main.yml:147:9
+   --> .github/workflows/main.yml:168:9
     |
-147 |       - uses: actions/checkout@v7
+168 |       - uses: actions/checkout@v7
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -161,8 +161,8 @@ warning[excessive-permissions]: overly broad permissions
   3 | |   pull_request:
   4 | |   merge_group:
 ...   |
-174 | |       - name: Done
-175 | |         run: exit 0
+195 | |       - name: Done
+196 | |         run: exit 0
     | |____________________^ default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
@@ -301,26 +301,26 @@ warning[excessive-permissions]: overly broad permissions
 131 | |     runs-on: ubuntu-latest
 132 | |     steps:
 ...   |
-140 | |           echo `pwd`/installed-bins >> $GITHUB_PATH
-141 | |       - run: cargo semver-checks --workspace
-    | |                                            ^
-    | |                                            |
-    | |____________________________________________this job
-    |                                              default permissions used due to no permissions: block
+161 | |       - run: cargo semver-checks --workspace
+162 | |         if: steps.version.outputs.changed == 'true'
+    | |                                                   ^
+    | |                                                   |
+    | |___________________________________________________this job
+    |                                                     default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/main.yml:143:3
+   --> .github/workflows/main.yml:164:3
     |
-143 | /   audit:
-144 | |     name: Check crates audit
-145 | |     runs-on: ubuntu-latest
-146 | |     steps:
+164 | /   audit:
+165 | |     name: Check crates audit
+166 | |     runs-on: ubuntu-latest
+167 | |     steps:
 ...   |
-156 | |   # it easier to manage the list of jobs via this yml file and to prevent
-157 | |   # accidentally adding new jobs without also updating the branch protections.
+177 | |   # it easier to manage the list of jobs via this yml file and to prevent
+178 | |   # accidentally adding new jobs without also updating the branch protections.
     | |                                                                              ^
     | |                                                                              |
     | |______________________________________________________________________________this job
@@ -330,15 +330,15 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/main.yml:158:3
+   --> .github/workflows/main.yml:179:3
     |
-158 | /   success:
-159 | |     name: Success gate
-160 | |     if: always()
-161 | |     needs:
+179 | /   success:
+180 | |     name: Success gate
+181 | |     if: always()
+182 | |     needs:
 ...   |
-174 | |       - name: Done
-175 | |         run: exit 0
+195 | |       - name: Done
+196 | |         run: exit 0
     | |                    ^
     | |                    |
     | |____________________this job
@@ -384,9 +384,9 @@ help[template-injection]: code injection via template expansion
    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 info[template-injection]: code injection via template expansion
-   --> .github/workflows/main.yml:173:75
+   --> .github/workflows/main.yml:194:75
     |
-173 |       - run: jq --exit-status 'all(.result == "success")' <<< '${{ toJson(needs) }}'
+194 |       - run: jq --exit-status 'all(.result == "success")' <<< '${{ toJson(needs) }}'
     |         --- this run block                                                ^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → Low
@@ -493,9 +493,9 @@ error[unpinned-uses]: unpinned action reference
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/main.yml:147:15
+   --> .github/workflows/main.yml:168:15
     |
-147 |       - uses: actions/checkout@v7
+168 |       - uses: actions/checkout@v7
     |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
