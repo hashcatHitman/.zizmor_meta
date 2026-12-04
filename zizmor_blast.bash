@@ -20,6 +20,8 @@ crabwatch_repo_slugs="$(
 
 mapfile -t crabwatch_repo_slugs_arr <<<"${crabwatch_repo_slugs}"
 
+rm ./rust-lang/*.txt
+
 for repo in "${crabwatch_repo_slugs_arr[@]}"; do
     token="$(gh auth token)"
     zizmor --gh-token "${token}" --config ./zizmor.yml --persona=pedantic \
