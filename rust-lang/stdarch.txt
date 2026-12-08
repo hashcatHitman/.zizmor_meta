@@ -29,9 +29,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/main.yml:224:9
+   --> .github/workflows/main.yml:227:9
     |
-224 |       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+227 |       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -39,9 +39,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/main.yml:308:9
+   --> .github/workflows/main.yml:311:9
     |
-308 |       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+311 |       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -49,9 +49,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/main.yml:336:9
+   --> .github/workflows/main.yml:339:9
     |
-336 |       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+339 |       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -59,9 +59,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/main.yml:365:9
+   --> .github/workflows/main.yml:368:9
     |
-365 |       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+368 |       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -69,87 +69,87 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/main.yml:233:36
+   --> .github/workflows/main.yml:236:36
     |
-233 |       - run: rustup target add ${{ matrix.target.tuple }}
+236 |       - run: rustup target add ${{ matrix.target.tuple }}
     |         --- this run block         ^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/main.yml:248:31
+   --> .github/workflows/main.yml:251:31
     |
-248 |       - run: echo "PROFILE=${{matrix.profile}}" >> $GITHUB_ENV
+251 |       - run: echo "PROFILE=${{matrix.profile}}" >> $GITHUB_ENV
     |         --- this run block    ^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/main.yml:271:37
+   --> .github/workflows/main.yml:274:37
     |
-271 |       - run: ./ci/run-docker.sh ${{ matrix.target.tuple }}
+274 |       - run: ./ci/run-docker.sh ${{ matrix.target.tuple }}
     |         --- this run block          ^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/main.yml:313:36
+   --> .github/workflows/main.yml:316:36
     |
-313 |       - run: rustup target add ${{ matrix.target }}
+316 |       - run: rustup target add ${{ matrix.target }}
     |         --- this run block         ^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/main.yml:322:32
+   --> .github/workflows/main.yml:325:32
     |
-322 |       - run: echo "PROFILE=${{ matrix.profile }}" >> $GITHUB_ENV
+325 |       - run: echo "PROFILE=${{ matrix.profile }}" >> $GITHUB_ENV
     |         --- this run block     ^^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/main.yml:323:48
+   --> .github/workflows/main.yml:326:48
     |
-323 |       - run: ./ci/intrinsic-test-docker.sh ${{ matrix.target }} ${{ matrix.cc }}
+326 |       - run: ./ci/intrinsic-test-docker.sh ${{ matrix.target }} ${{ matrix.cc }}
     |         --- this run block                     ^^^^^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-   --> .github/workflows/main.yml:323:69
+   --> .github/workflows/main.yml:326:69
     |
-323 |       - run: ./ci/intrinsic-test-docker.sh ${{ matrix.target }} ${{ matrix.cc }}
+326 |       - run: ./ci/intrinsic-test-docker.sh ${{ matrix.target }} ${{ matrix.cc }}
     |         --- this run block                                          ^^^^^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 info[template-injection]: code injection via template expansion
-   --> .github/workflows/main.yml:397:33
+   --> .github/workflows/main.yml:400:33
     |
-395 |         run: |
+398 |         run: |
     |         --- this run block
-396 |           # Print the dependent jobs to see them in the CI log
-397 |           jq -C <<< '${{ toJson(needs) }}'
+399 |           # Print the dependent jobs to see them in the CI log
+400 |           jq -C <<< '${{ toJson(needs) }}'
     |                                 ^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → Low
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 info[template-injection]: code injection via template expansion
-   --> .github/workflows/main.yml:399:72
+   --> .github/workflows/main.yml:402:72
     |
-395 |         run: |
+398 |         run: |
     |         --- this run block
 ...
-399 |           jq --exit-status 'all(.result == "success")' <<< '${{ toJson(needs) }}'
+402 |           jq --exit-status 'all(.result == "success")' <<< '${{ toJson(needs) }}'
     |                                                                        ^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → Low

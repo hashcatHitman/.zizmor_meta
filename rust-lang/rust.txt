@@ -190,24 +190,4 @@ help[template-injection]: code injection via template expansion
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
-error[unpinned-uses]: unpinned action reference
-  --> compiler/rustc_codegen_gcc/.github/actions/checkout-rust/action.yml:26:13
-   |
-26 |     - uses: actions/checkout@v7
-   |             ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-error[unpinned-uses]: unpinned action reference
-  --> compiler/rustc_codegen_gcc/.github/actions/rustup-cg-gcc/action.yml:33:13
-   |
-33 |     - uses: actions/checkout@v7
-   |             ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
-
-18 findings: 0 informational, 12 low, 2 medium, 4 high
+16 findings: 0 informational, 12 low, 2 medium, 2 high

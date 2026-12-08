@@ -205,7 +205,7 @@ warning[excessive-permissions]: overly broad permissions
 192 | /   CI:
 193 | |     # Keep `name` matching the status check.
 194 | |     name: CI
-195 | |     needs: [ terraform, actions-js, javascript-tests, rust, fastly-workers, devcontainers, cargo-deny]
+195 | |     needs: [ terraform, actions-js, javascript-tests, rust, fastly-workers, devcontainers]
 ...   |
 210 | |           # Check if all jobs that we depend on (in the needs array) were successful.
 211 | |           jq --exit-status 'all(.result == "success" or .result == "skipped")' <<< "$NEEDS"
