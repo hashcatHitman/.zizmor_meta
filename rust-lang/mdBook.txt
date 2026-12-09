@@ -134,9 +134,9 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/main.yml:133:9
+   --> .github/workflows/main.yml:135:9
     |
-133 |       - uses: actions/checkout@v7
+135 |       - uses: actions/checkout@v7
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -144,9 +144,19 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/main.yml:168:9
+   --> .github/workflows/main.yml:161:9
     |
-168 |       - uses: actions/checkout@v7
+161 |       - uses: actions/checkout@v7
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+    |
+    = note: audit confidence → Low
+    = note: this finding has an auto-fix
+    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
+
+help[artipacked]: credential persistence through GitHub Actions artifacts
+   --> .github/workflows/main.yml:177:9
+    |
+177 |       - uses: actions/checkout@v7
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -161,8 +171,8 @@ warning[excessive-permissions]: overly broad permissions
   3 | |   pull_request:
   4 | |   merge_group:
 ...   |
-195 | |       - name: Done
-196 | |         run: exit 0
+205 | |       - name: Done
+206 | |         run: exit 0
     | |____________________^ default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
@@ -296,31 +306,49 @@ warning[excessive-permissions]: overly broad permissions
 warning[excessive-permissions]: overly broad permissions
    --> .github/workflows/main.yml:129:3
     |
-129 | /   check-version-bump:
-130 | |     name: Check version bump
+129 | /   version-changed:
+130 | |     name: Check if mdbook version changed
 131 | |     runs-on: ubuntu-latest
-132 | |     steps:
+132 | |     outputs:
 ...   |
-161 | |       - run: cargo semver-checks --workspace
-162 | |         if: steps.version.outputs.changed == 'true'
-    | |                                                   ^
-    | |                                                   |
-    | |___________________________________________________this job
-    |                                                     default permissions used due to no permissions: block
+152 | |             echo "changed=false" >> $GITHUB_OUTPUT
+153 | |           fi
+    | |            ^
+    | |            |
+    | |____________this job
+    |              default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/main.yml:164:3
+   --> .github/workflows/main.yml:155:3
     |
-164 | /   audit:
-165 | |     name: Check crates audit
-166 | |     runs-on: ubuntu-latest
-167 | |     steps:
+155 | /   check-version-bump:
+156 | |     name: Check version bump
+157 | |     runs-on: ubuntu-latest
+158 | |     needs: version-changed
 ...   |
-177 | |   # it easier to manage the list of jobs via this yml file and to prevent
-178 | |   # accidentally adding new jobs without also updating the branch protections.
+168 | |           echo `pwd`/installed-bins >> $GITHUB_PATH
+169 | |       - run: cargo semver-checks --workspace
+    | |                                            ^
+    | |                                            |
+    | |____________________________________________this job
+    |                                              default permissions used due to no permissions: block
+    |
+    = note: audit confidence → Medium
+    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
+
+warning[excessive-permissions]: overly broad permissions
+   --> .github/workflows/main.yml:171:3
+    |
+171 | /   audit:
+172 | |     name: Check crates audit
+173 | |     runs-on: ubuntu-latest
+174 | |     needs: version-changed
+...   |
+186 | |   # it easier to manage the list of jobs via this yml file and to prevent
+187 | |   # accidentally adding new jobs without also updating the branch protections.
     | |                                                                              ^
     | |                                                                              |
     | |______________________________________________________________________________this job
@@ -330,15 +358,15 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/main.yml:179:3
+   --> .github/workflows/main.yml:188:3
     |
-179 | /   success:
-180 | |     name: Success gate
-181 | |     if: always()
-182 | |     needs:
+188 | /   success:
+189 | |     name: Success gate
+190 | |     if: always()
+191 | |     needs:
 ...   |
-195 | |       - name: Done
-196 | |         run: exit 0
+205 | |       - name: Done
+206 | |         run: exit 0
     | |                    ^
     | |                    |
     | |____________________this job
@@ -384,10 +412,10 @@ help[template-injection]: code injection via template expansion
    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 info[template-injection]: code injection via template expansion
-   --> .github/workflows/main.yml:194:75
+   --> .github/workflows/main.yml:204:99
     |
-194 |       - run: jq --exit-status 'all(.result == "success")' <<< '${{ toJson(needs) }}'
-    |         --- this run block                                                ^^^^^ may expand into attacker-controllable code
+204 |       - run: jq --exit-status 'all(.result == "success" or .result == "skipped")' <<< '${{ toJson(needs) }}'
+    |         --- this run block                                                                        ^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → Low
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
@@ -483,9 +511,9 @@ error[unpinned-uses]: unpinned action reference
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/main.yml:133:15
+   --> .github/workflows/main.yml:135:15
     |
-133 |       - uses: actions/checkout@v7
+135 |       - uses: actions/checkout@v7
     |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
@@ -493,9 +521,19 @@ error[unpinned-uses]: unpinned action reference
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-   --> .github/workflows/main.yml:168:15
+   --> .github/workflows/main.yml:161:15
     |
-168 |       - uses: actions/checkout@v7
+161 |       - uses: actions/checkout@v7
+    |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |
+    = note: audit confidence → High
+    = note: this finding has an auto-fix
+    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+   --> .github/workflows/main.yml:177:15
+    |
+177 |       - uses: actions/checkout@v7
     |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
@@ -582,4 +620,4 @@ warning[excessive-permissions]: overly broad permissions
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
-50 findings: 1 informational, 23 low, 13 medium, 13 high
+53 findings: 1 informational, 24 low, 14 medium, 14 high
