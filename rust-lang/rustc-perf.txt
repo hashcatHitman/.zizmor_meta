@@ -1,11 +1,11 @@
 warning[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/ci.yml:69:9
+  --> .github/workflows/ci.yml:66:9
    |
-69 |         - name: Checkout the source code
+66 |         - name: Checkout the source code
    |  _________^
-70 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-71 | |         with:
-72 | |           fetch-depth: 1
+67 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+68 | |         with:
+69 | |           fetch-depth: 1
    | |________________________^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
@@ -13,13 +13,13 @@ warning[artipacked]: credential persistence through GitHub Actions artifacts
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yml:120:9
+   --> .github/workflows/ci.yml:117:9
     |
-120 |         - name: Checkout the source code
+117 |         - name: Checkout the source code
     |  _________^
-121 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-122 | |         with:
-123 | |           fetch-depth: 1
+118 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+119 | |         with:
+120 | |           fetch-depth: 1
     | |________________________^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -27,13 +27,13 @@ warning[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yml:160:9
+   --> .github/workflows/ci.yml:157:9
     |
-160 |         - name: Checkout the source code
+157 |         - name: Checkout the source code
     |  _________^
-161 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-162 | |         with:
-163 | |           fetch-depth: 1
+158 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+159 | |         with:
+160 | |           fetch-depth: 1
     | |________________________^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -41,13 +41,13 @@ warning[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yml:187:9
+   --> .github/workflows/ci.yml:184:9
     |
-187 |         - name: Checkout the source code
+184 |         - name: Checkout the source code
     |  _________^
-188 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-189 | |         with:
-190 | |           fetch-depth: 1
+185 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+186 | |         with:
+187 | |           fetch-depth: 1
     | |________________________^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -55,13 +55,13 @@ warning[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yml:223:9
+   --> .github/workflows/ci.yml:220:9
     |
-223 |         - name: Checkout the source code
+220 |         - name: Checkout the source code
     |  _________^
-224 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-225 | |         with:
-226 | |           fetch-depth: 1
+221 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+222 | |         with:
+223 | |           fetch-depth: 1
     | |________________________^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -69,13 +69,13 @@ warning[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yml:256:9
+   --> .github/workflows/ci.yml:253:9
     |
-256 |         - name: Checkout the source code
+253 |         - name: Checkout the source code
     |  _________^
-257 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-258 | |         with:
-259 | |           fetch-depth: 1
+254 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+255 | |         with:
+256 | |           fetch-depth: 1
     | |________________________^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -83,11 +83,11 @@ warning[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yml:318:9
+   --> .github/workflows/ci.yml:315:9
     |
-318 |         - name: Check out repository code
+315 |         - name: Check out repository code
     |  _________^
-319 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+316 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
     | |________________________________________________________________________________^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -95,11 +95,11 @@ warning[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yml:371:9
+   --> .github/workflows/ci.yml:368:9
     |
-371 |         - name: Check out repository code
+368 |         - name: Check out repository code
     |  _________^
-372 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+369 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
     | |________________________________________________________________________________^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -107,11 +107,11 @@ warning[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yml:423:9
+   --> .github/workflows/ci.yml:420:9
     |
-423 |         - name: Checkout the source code
+420 |         - name: Checkout the source code
     |  _________^
-424 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+421 | |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
     | |________________________________________________________________________________^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -119,51 +119,51 @@ warning[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 info[template-injection]: code injection via template expansion
-   --> .github/workflows/ci.yml:459:33
+   --> .github/workflows/ci.yml:456:33
     |
-457 |         run: |
+454 |         run: |
     |         --- this run block
-458 |           # Print the dependent jobs to see them in the CI log
-459 |           jq -C <<< '${{ toJson(needs) }}'
+455 |           # Print the dependent jobs to see them in the CI log
+456 |           jq -C <<< '${{ toJson(needs) }}'
     |                                 ^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → Low
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 info[template-injection]: code injection via template expansion
-   --> .github/workflows/ci.yml:461:72
+   --> .github/workflows/ci.yml:458:72
     |
-457 |         run: |
+454 |         run: |
     |         --- this run block
 ...
-461 |           jq --exit-status 'all(.result == "success")' <<< '${{ toJson(needs) }}'
+458 |           jq --exit-status 'all(.result == "success")' <<< '${{ toJson(needs) }}'
     |                                                                        ^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → Low
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 error[unpinned-images]: unpinned image references
-  --> .github/workflows/ci.yml:22:9
+  --> .github/workflows/ci.yml:19:9
    |
-22 |         image: postgres:16-alpine
+19 |         image: postgres:16-alpine
    |         ^^^^^^^^^^^^^^^^^^^^^^^^^ container image is not pinned to a SHA256 hash
    |
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-images
 
 error[unpinned-images]: unpinned image references
-   --> .github/workflows/ci.yml:306:9
+   --> .github/workflows/ci.yml:303:9
     |
-306 |         image: postgres
+303 |         image: postgres
     |         ^^^^^^^^^^^^^^^ container image is unpinned
     |
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-images
 
 error[unpinned-images]: unpinned image references
-   --> .github/workflows/ci.yml:364:9
+   --> .github/workflows/ci.yml:361:9
     |
-364 |         image: postgres
+361 |         image: postgres
     |         ^^^^^^^^^^^^^^^ container image is unpinned
     |
     = note: audit confidence → High
