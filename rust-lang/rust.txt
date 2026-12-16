@@ -1,9 +1,9 @@
 help[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/ci.yml:56:9
+  --> .github/workflows/ci.yml:58:9
    |
-56 |         - name: Checkout the source code
+58 |         - name: Checkout the source code
    |  _________^
-57 | |         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+59 | |         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
    | |________________________________________________________________________________^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
@@ -11,16 +11,16 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yml:110:9
+   --> .github/workflows/ci.yml:112:9
     |
-110 |         - name: checkout the source code
+112 |         - name: checkout the source code
     |  _________^
-111 | |         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-112 | |         with:
-113 | |           fetch-depth: 2
-114 | |
-115 | |       # Free up disk space on Linux or macOS by removing preinstalled components that
-116 | |       # we do not need.
+113 | |         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+114 | |         with:
+115 | |           fetch-depth: 2
+116 | |
+117 | |       # Free up disk space on Linux or macOS by removing preinstalled components that
+118 | |       # we do not need.
     | |_______________________^ does not set persist-credentials: false
     |
     = note: audit confidence → Low
@@ -28,14 +28,14 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
     = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[artipacked]: credential persistence through GitHub Actions artifacts
-   --> .github/workflows/ci.yml:334:9
+   --> .github/workflows/ci.yml:347:9
     |
-334 |         - name: checkout the source code
+347 |         - name: checkout the source code
     |  _________^
-335 | |         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-336 | |         with:
-337 | |           fetch-depth: 2
-338 | |       # Publish the toolstate if an auto build succeeds (just before push to the default branch)
+348 | |         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+349 | |         with:
+350 | |           fetch-depth: 2
+351 | |       # Publish the toolstate if an auto build succeeds (just before push to the default branch)
     | |________________________________________________________________________________________________^ does not set persist-credentials: false
     |
     = note: audit confidence → Low

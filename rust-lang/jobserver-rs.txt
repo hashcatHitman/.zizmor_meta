@@ -1,7 +1,7 @@
 error[unpinned-images]: unpinned image references
-  --> .github/workflows/main.yml:61:5
+  --> .github/workflows/main.yml:65:5
    |
-61 |     container: rust:alpine
+65 |     container: rust:alpine
    |     ^^^^^^^^^^^^^^^^^^^^^^ container image is not pinned to a SHA256 hash
    |
    = note: audit confidence → High
