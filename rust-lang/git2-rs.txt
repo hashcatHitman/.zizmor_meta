@@ -1,10 +1,10 @@
 warning[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/main.yml:37:7
+  --> .github/workflows/main.yml:47:7
    |
-37 |       - uses: actions/checkout@master
+47 |       - uses: actions/checkout@master
    |  _______^
-38 | |       with:
-39 | |         submodules: true
+48 | |       with:
+49 | |         submodules: true
    | |________________________^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
@@ -12,99 +12,99 @@ warning[artipacked]: credential persistence through GitHub Actions artifacts
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/main.yml:85:7
-   |
-85 |       - uses: actions/checkout@master
-   |  _______^
-86 | |       with:
-87 | |         submodules: true
-   | |________________________^ does not set persist-credentials: false
-   |
-   = note: audit confidence → Low
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
+   --> .github/workflows/main.yml:112:7
+    |
+112 |       - uses: actions/checkout@master
+    |  _______^
+113 | |       with:
+114 | |         submodules: true
+    | |________________________^ does not set persist-credentials: false
+    |
+    = note: audit confidence → Low
+    = note: this finding has an auto-fix
+    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/main.yml:99:7
-   |
-99 |     - uses: actions/checkout@master
-   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
-   |
-   = note: audit confidence → Low
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
+   --> .github/workflows/main.yml:126:7
+    |
+126 |     - uses: actions/checkout@master
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+    |
+    = note: audit confidence → Low
+    = note: this finding has an auto-fix
+    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 help[template-injection]: code injection via template expansion
-  --> .github/workflows/main.yml:41:30
+  --> .github/workflows/main.yml:51:30
    |
-41 |       run: rustup update ${{ matrix.rust }} --no-self-update && rustup default ${{ matrix.rust }}
+51 |       run: rustup update ${{ matrix.rust }} --no-self-update && rustup default ${{ matrix.rust }}
    |       --- this run block     ^^^^^^^^^^^ may expand into attacker-controllable code
    |
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-  --> .github/workflows/main.yml:41:84
+  --> .github/workflows/main.yml:51:84
    |
-41 |       run: rustup update ${{ matrix.rust }} --no-self-update && rustup default ${{ matrix.rust }}
+51 |       run: rustup update ${{ matrix.rust }} --no-self-update && rustup default ${{ matrix.rust }}
    |       --- this run block                                                           ^^^^^^^^^^^ may expand into attacker-controllable code
    |
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-  --> .github/workflows/main.yml:89:30
-   |
-89 |       run: rustup update ${{ matrix.rust }} --no-self-update && rustup default ${{ matrix.rust }}
-   |       --- this run block     ^^^^^^^^^^^ may expand into attacker-controllable code
-   |
-   = note: audit confidence → High
-   = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
+   --> .github/workflows/main.yml:116:30
+    |
+116 |       run: rustup update ${{ matrix.rust }} --no-self-update && rustup default ${{ matrix.rust }}
+    |       --- this run block     ^^^^^^^^^^^ may expand into attacker-controllable code
+    |
+    = note: audit confidence → High
+    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 help[template-injection]: code injection via template expansion
-  --> .github/workflows/main.yml:89:84
-   |
-89 |       run: rustup update ${{ matrix.rust }} --no-self-update && rustup default ${{ matrix.rust }}
-   |       --- this run block                                                           ^^^^^^^^^^^ may expand into attacker-controllable code
-   |
-   = note: audit confidence → High
-   = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
+   --> .github/workflows/main.yml:116:84
+    |
+116 |       run: rustup update ${{ matrix.rust }} --no-self-update && rustup default ${{ matrix.rust }}
+    |       --- this run block                                                           ^^^^^^^^^^^ may expand into attacker-controllable code
+    |
+    = note: audit confidence → High
+    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 info[template-injection]: code injection via template expansion
-   --> .github/workflows/main.yml:117:75
+   --> .github/workflows/main.yml:144:75
     |
-117 |       - run: jq --exit-status 'all(.result == "success")' <<< '${{ toJson(needs) }}'
+144 |       - run: jq --exit-status 'all(.result == "success")' <<< '${{ toJson(needs) }}'
     |         --- this run block                                                ^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → Low
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/main.yml:37:13
+  --> .github/workflows/main.yml:47:13
    |
-37 |     - uses: actions/checkout@master
+47 |     - uses: actions/checkout@master
    |             ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/main.yml:85:13
-   |
-85 |     - uses: actions/checkout@master
-   |             ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+   --> .github/workflows/main.yml:112:13
+    |
+112 |     - uses: actions/checkout@master
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |
+    = note: audit confidence → High
+    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/main.yml:99:13
-   |
-99 |     - uses: actions/checkout@master
-   |             ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+   --> .github/workflows/main.yml:126:13
+    |
+126 |     - uses: actions/checkout@master
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |
+    = note: audit confidence → High
+    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 warning[artipacked]: credential persistence through GitHub Actions artifacts
   --> .github/workflows/publish.yml:33:9
