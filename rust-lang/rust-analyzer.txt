@@ -29,8 +29,8 @@ warning[excessive-permissions]: overly broad permissions
   6 | |   pull_request:
   7 | |   merge_group:
 ...   |
-413 | |           JSON_NEEDS: ${{ toJson(needs) }}
-414 | |           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+415 | |           JSON_NEEDS: ${{ toJson(needs) }}
+416 | |           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     | |____________________________________________________^ default permissions used due to no permissions: block
     |
     = note: audit confidence → Medium
@@ -62,8 +62,8 @@ warning[excessive-permissions]: overly broad permissions
  89 | |     name: Rust
  90 | |     runs-on: ${{ matrix.os }}
 ...   |
-143 | |       - name: Run cargo-machete
-144 | |         run: cargo machete
+145 | |       - name: Run cargo-machete
+146 | |         run: cargo machete
     | |                          ^
     | |                          |
     | |__________________________this job
@@ -73,15 +73,15 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:146:3
+   --> .github/workflows/ci.yaml:148:3
     |
-146 | /   analysis-stats:
-147 | |     if: github.repository == 'rust-lang/rust-analyzer'
-148 | |     runs-on: ubuntu-latest
-149 | |     env:
+148 | /   analysis-stats:
+149 | |     if: github.repository == 'rust-lang/rust-analyzer'
+150 | |     runs-on: ubuntu-latest
+151 | |     env:
 ...   |
-175 | |       - name: sysroot/lib/rustlib/src/rust/library/
-176 | |         run: ./target/debug/rust-analyzer analysis-stats --with-deps --no-sysroot --no-test $(rustc --print sysroot)/lib/rustlib/src/rust/library/ -q
+177 | |       - name: sysroot/lib/rustlib/src/rust/library/
+178 | |         run: ./target/debug/rust-analyzer analysis-stats --with-deps --no-sysroot --no-test $(rustc --print sysroot)/lib/rustlib/src/rust/library/ -q
     | |                                                                                                                                                     ^
     | |                                                                                                                                                     |
     | |_____________________________________________________________________________________________________________________________________________________this job
@@ -91,13 +91,13 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:178:3
+   --> .github/workflows/ci.yaml:180:3
     |
-178 | /   rustfmt:
-179 | |     if: github.repository == 'rust-lang/rust-analyzer'
-180 | |     runs-on: ubuntu-latest
+180 | /   rustfmt:
+181 | |     if: github.repository == 'rust-lang/rust-analyzer'
+182 | |     runs-on: ubuntu-latest
 ...   |
-194 | |       - run: cargo fmt -- --check
+196 | |       - run: cargo fmt -- --check
     | |                                 ^
     | |                                 |
     | |_________________________________this job
@@ -107,13 +107,13 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:196:3
+   --> .github/workflows/ci.yaml:198:3
     |
-196 | /   clippy:
-197 | |     if: github.repository == 'rust-lang/rust-analyzer'
-198 | |     runs-on: ubuntu-latest
+198 | /   clippy:
+199 | |     if: github.repository == 'rust-lang/rust-analyzer'
+200 | |     runs-on: ubuntu-latest
 ...   |
-218 | |       - run: cargo clippy --all-targets -- -D clippy::disallowed_macros -D clippy::dbg_macro -D clippy::todo -D clippy::print_stdout -D clippy::print_stderr
+220 | |       - run: cargo clippy --all-targets -- -D clippy::disallowed_macros -D clippy::dbg_macro -D clippy::todo -D clippy::print_stdout -D clippy::print_stderr
     | |                                                                                                                                                            ^
     | |                                                                                                                                                            |
     | |____________________________________________________________________________________________________________________________________________________________this job
@@ -123,13 +123,13 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:220:3
+   --> .github/workflows/ci.yaml:222:3
     |
-220 | /   miri:
-221 | |     if: github.repository == 'rust-lang/rust-analyzer'
-222 | |     runs-on: ubuntu-latest
+222 | /   miri:
+223 | |     if: github.repository == 'rust-lang/rust-analyzer'
+224 | |     runs-on: ubuntu-latest
 ...   |
-241 | |   # Weird targets to catch non-portable code
+243 | |   # Weird targets to catch non-portable code
     | |                                            ^
     | |                                            |
     | |____________________________________________this job
@@ -139,15 +139,15 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:242:3
+   --> .github/workflows/ci.yaml:244:3
     |
-242 | /   rust-cross:
-243 | |     if: github.repository == 'rust-lang/rust-analyzer'
-244 | |     name: Rust Cross
-245 | |     runs-on: ubuntu-latest
+244 | /   rust-cross:
+245 | |     if: github.repository == 'rust-lang/rust-analyzer'
+246 | |     name: Rust Cross
+247 | |     runs-on: ubuntu-latest
 ...   |
-278 | |         env:
-279 | |           TARGET: ${{ matrix.target }}
+280 | |         env:
+281 | |           TARGET: ${{ matrix.target }}
     | |                                      ^
     | |                                      |
     | |______________________________________this job
@@ -157,15 +157,15 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:281:3
+   --> .github/workflows/ci.yaml:283:3
     |
-281 | /   typescript:
-282 | |     needs: changes
-283 | |     if: github.repository == 'rust-lang/rust-analyzer' && needs.changes.outputs.typescript == 'true'
-284 | |     name: TypeScript
+283 | /   typescript:
+284 | |     needs: changes
+285 | |     if: github.repository == 'rust-lang/rust-analyzer' && needs.changes.outputs.typescript == 'true'
+286 | |     name: TypeScript
 ...   |
-340 | |       - run: npm run package --scripts-prepend-node-path
-341 | |         working-directory: ./editors/code
+342 | |       - run: npm run package --scripts-prepend-node-path
+343 | |         working-directory: ./editors/code
     | |                                         ^
     | |                                         |
     | |_________________________________________this job
@@ -175,15 +175,15 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:343:3
+   --> .github/workflows/ci.yaml:345:3
     |
-343 | /   typo-check:
-344 | |     name: Typo Check
-345 | |     runs-on: ubuntu-latest
-346 | |     timeout-minutes: 10
+345 | /   typo-check:
+346 | |     name: Typo Check
+347 | |     runs-on: ubuntu-latest
+348 | |     timeout-minutes: 10
 ...   |
-360 | |       - name: check for typos
-361 | |         run: typos
+362 | |       - name: check for typos
+363 | |         run: typos
     | |                  ^
     | |                  |
     | |__________________this job
@@ -193,15 +193,15 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:363:3
+   --> .github/workflows/ci.yaml:365:3
     |
-363 | /   conclusion:
-364 | |     needs:
-365 | |       [
-366 | |         rust,
+365 | /   conclusion:
+366 | |     needs:
+367 | |       [
+368 | |         rust,
 ...   |
-392 | |         env:
-393 | |           JSON_NEEDS: ${{ toJson(needs) }}
+394 | |         env:
+395 | |           JSON_NEEDS: ${{ toJson(needs) }}
     | |                                          ^
     | |                                          |
     | |__________________________________________this job
@@ -211,15 +211,15 @@ warning[excessive-permissions]: overly broad permissions
     = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-   --> .github/workflows/ci.yaml:395:3
+   --> .github/workflows/ci.yaml:397:3
     |
-395 | /   cancel-if-matrix-failed:
-396 | |     needs: rust
-397 | |     if: ${{ always() }}
-398 | |     runs-on: ubuntu-latest
+397 | /   cancel-if-matrix-failed:
+398 | |     needs: rust
+399 | |     if: ${{ always() }}
+400 | |     runs-on: ubuntu-latest
 ...   |
-413 | |           JSON_NEEDS: ${{ toJson(needs) }}
-414 | |           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+415 | |           JSON_NEEDS: ${{ toJson(needs) }}
+416 | |           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     | |                                                    ^
     | |                                                    |
     | |____________________________________________________this job

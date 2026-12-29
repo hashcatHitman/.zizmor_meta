@@ -9,24 +9,24 @@ help[artipacked]: credential persistence through GitHub Actions artifacts
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 info[template-injection]: code injection via template expansion
-   --> .github/workflows/ci.yml:107:33
+   --> .github/workflows/ci.yml:109:33
     |
-105 |         run: |
+107 |         run: |
     |         --- this run block
-106 |           # Print the dependent jobs to see them in the CI log
-107 |           jq -C <<< '${{ toJson(needs) }}'
+108 |           # Print the dependent jobs to see them in the CI log
+109 |           jq -C <<< '${{ toJson(needs) }}'
     |                                 ^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → Low
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 info[template-injection]: code injection via template expansion
-   --> .github/workflows/ci.yml:109:96
+   --> .github/workflows/ci.yml:111:96
     |
-105 |         run: |
+107 |         run: |
     |         --- this run block
 ...
-109 |           jq --exit-status 'all(.result == "success" or .result == "skipped")' <<< '${{ toJson(needs) }}'
+111 |           jq --exit-status 'all(.result == "success" or .result == "skipped")' <<< '${{ toJson(needs) }}'
     |                                                                                                ^^^^^ may expand into attacker-controllable code
     |
     = note: audit confidence → Low
