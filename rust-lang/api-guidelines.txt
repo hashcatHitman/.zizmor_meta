@@ -65,11 +65,11 @@ help[template-injection]: code injection via template expansion
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/deploy.yml:12:15
    |
 12 |       - uses: actions/checkout@v3
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix

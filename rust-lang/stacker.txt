@@ -763,141 +763,141 @@ help[template-injection]: code injection via template expansion
     = note: audit confidence → High
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/test.yml:29:15
    |
 29 |       - uses: actions/checkout@v7
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/test.yml:65:15
    |
 65 |       - uses: actions/checkout@v7
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/test.yml:90:15
    |
 90 |       - uses: actions/checkout@v7
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
    --> .github/workflows/test.yml:112:15
     |
 112 |       - uses: actions/checkout@v7
-    |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
     = note: this finding has an auto-fix
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
    --> .github/workflows/test.yml:117:15
     |
 117 |         uses: msys2/setup-msys2@v2
-    |               ^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |               ^^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
     = note: this finding has an auto-fix
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
    --> .github/workflows/test.yml:146:15
     |
 146 |       - uses: actions/checkout@v7
-    |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
     = note: this finding has an auto-fix
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
    --> .github/workflows/test.yml:149:15
     |
 149 |         uses: actions/cache@v6
-    |               ^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |               ^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
     = note: this finding has an auto-fix
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
    --> .github/workflows/test.yml:193:15
     |
 193 |       - uses: actions/checkout@v7
-    |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
     = note: this finding has an auto-fix
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
    --> .github/workflows/test.yml:217:15
     |
 217 |       - uses: actions/checkout@v7
-    |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
     = note: this finding has an auto-fix
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
    --> .github/workflows/test.yml:248:15
     |
 248 |       - uses: actions/checkout@v7
-    |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
     = note: this finding has an auto-fix
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
    --> .github/workflows/test.yml:269:15
     |
 269 |       - uses: actions/checkout@v7
-    |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
     = note: this finding has an auto-fix
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
    --> .github/workflows/test.yml:288:15
     |
 288 |       - uses: actions/checkout@v7
-    |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
     = note: this finding has an auto-fix
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
    --> .github/workflows/test.yml:345:15
     |
 345 |       - uses: actions/checkout@v7
-    |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
     = note: this finding has an auto-fix
     = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
    --> .github/workflows/test.yml:364:15
     |
 364 |       - uses: actions/checkout@v7
-    |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
     |
     = note: audit confidence → High
     = note: this finding has an auto-fix

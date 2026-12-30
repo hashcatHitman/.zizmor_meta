@@ -68,40 +68,40 @@ warning[excessive-permissions]: overly broad permissions
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/ci.yml:10:15
    |
 10 |       - uses: actions/checkout@v4
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/ci.yml:11:15
    |
 11 |       - uses: dtolnay/rust-toolchain@stable
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/ci.yml:29:15
    |
 29 |       - uses: actions/checkout@v4
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/ci.yml:30:15
    |
 30 |       - uses: dtolnay/rust-toolchain@stable
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
@@ -110,9 +110,8 @@ info[superfluous-actions]: action functionality is already included by the runne
   --> .github/workflows/ci.yml:11:15
    |
 11 |       - uses: dtolnay/rust-toolchain@stable
-   |         ------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-   |         |     |
-   |         |     use `rustup` and/or `cargo` in a script step
+   |         ----  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `rustup` and/or `cargo` in a script step
+   |         |
    |         this step
    |
    = note: audit confidence → Medium
@@ -121,13 +120,10 @@ info[superfluous-actions]: action functionality is already included by the runne
 info[superfluous-actions]: action functionality is already included by the runner
   --> .github/workflows/ci.yml:30:15
    |
-30 |         - uses: dtolnay/rust-toolchain@stable
-   |           -     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `rustup` and/or `cargo` in a script step
-   |  _________|
-   | |
-31 | |         with:
-32 | |           components: rustfmt
-   | |_____________________________- this step
+30 |       - uses: dtolnay/rust-toolchain@stable
+   |         ----  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `rustup` and/or `cargo` in a script step
+   |         |
+   |         this step
    |
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#superfluous-actions
@@ -175,59 +171,59 @@ warning[excessive-permissions]: overly broad permissions
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/release-plz.yml:19:15
    |
 19 |         uses: actions/checkout@v4
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/release-plz.yml:23:15
    |
 23 |         uses: dtolnay/rust-toolchain@stable
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/release-plz.yml:25:15
    |
 25 |         uses: release-plz/action@v0.5
-   |               ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/release-plz.yml:43:15
    |
 43 |         uses: actions/checkout@v4
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/release-plz.yml:47:15
    |
 47 |         uses: dtolnay/rust-toolchain@stable
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/release-plz.yml:49:15
    |
 49 |         uses: release-plz/action@v0.5
-   |               ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
@@ -259,7 +255,7 @@ info[superfluous-actions]: action functionality is already included by the runne
   --> .github/workflows/release-plz.yml:23:15
    |
 22 |       - name: Install Rust toolchain
-   |         ---------------------------- this step
+   |         ---- this step
 23 |         uses: dtolnay/rust-toolchain@stable
    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `rustup` and/or `cargo` in a script step
    |
@@ -270,7 +266,7 @@ info[superfluous-actions]: action functionality is already included by the runne
   --> .github/workflows/release-plz.yml:47:15
    |
 46 |       - name: Install Rust toolchain
-   |         ---------------------------- this step
+   |         ---- this step
 47 |         uses: dtolnay/rust-toolchain@stable
    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `rustup` and/or `cargo` in a script step
    |

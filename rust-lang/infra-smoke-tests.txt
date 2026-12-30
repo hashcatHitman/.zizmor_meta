@@ -290,4 +290,52 @@ warning[excessive-permissions]: overly broad permissions
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
-20 findings: 0 informational, 8 low, 12 medium, 0 high
+error[unpinned-uses]: unpinned repository reference
+  --> .pre-commit-config.yaml:13:10
+   |
+12 |   - repo: https://github.com/pre-commit/pre-commit-hooks
+   |           ---------------------------------------------- this pre-commit hook
+13 |     rev: v6.0.0
+   |          ^^^^^^ is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = note: this finding has an auto-fix
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned repository reference
+  --> .pre-commit-config.yaml:22:10
+   |
+21 |   - repo: https://github.com/igorshubovych/markdownlint-cli
+   |           ------------------------------------------------- this pre-commit hook
+22 |     rev: v0.50.1
+   |          ^^^^^^^ is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = note: this finding has an auto-fix
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned repository reference
+  --> .pre-commit-config.yaml:26:10
+   |
+25 |   - repo: https://github.com/adrienverge/yamllint
+   |           --------------------------------------- this pre-commit hook
+26 |     rev: v1.38.0
+   |          ^^^^^^^ is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = note: this finding has an auto-fix
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned repository reference
+  --> .pre-commit-config.yaml:38:10
+   |
+37 |   - repo: https://github.com/doublify/pre-commit-rust
+   |           ------------------------------------------- this pre-commit hook
+38 |     rev: v1.0
+   |          ^^^^ is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = note: this finding has an auto-fix
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+24 findings: 0 informational, 8 low, 12 medium, 4 high

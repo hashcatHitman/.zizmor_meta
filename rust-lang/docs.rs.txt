@@ -2,7 +2,7 @@ info[superfluous-actions]: action functionality is already included by the runne
   --> .github/workflows/commit-sqlx-changes.yml:71:15
    |
 69 |       - name: Open pull request
-   |         ----------------------- this step
+   |         ---- this step
 70 |         if: ${{ steps.sqlx_check.outputs.need_pr == '1' }}
 71 |         uses: peter-evans/create-pull-request@v8.1.4
    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `gh pr create` in a script step

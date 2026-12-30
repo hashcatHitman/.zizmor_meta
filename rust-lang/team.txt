@@ -7,7 +7,7 @@ error[dangerous-triggers]: use of fundamentally insecure workflow trigger
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#dangerous-triggers
 
-error[unsafe-checkout]: unsafe Git checkout
+error[dangerous-checkout]: unsafe Git checkout
   --> .github/workflows/dry-run.yml:43:11
    |
 35 |       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -17,6 +17,6 @@ error[unsafe-checkout]: unsafe Git checkout
    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ enables unsafe checkouts here
    |
    = note: audit confidence → High
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unsafe-checkout
+   = help: audit documentation → https://docs.zizmor.sh/audits/#dangerous-checkout
 
 16 findings (1 ignored, 13 suppressed): 0 informational, 0 low, 0 medium, 2 high

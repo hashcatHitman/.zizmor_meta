@@ -1,1 +1,37 @@
-No findings to report. Good job!
+error[unpinned-uses]: unpinned repository reference
+  --> .pre-commit-config.yaml:13:10
+   |
+12 |   - repo: https://github.com/pre-commit/pre-commit-hooks
+   |           ---------------------------------------------- this pre-commit hook
+13 |     rev: v4.6.0
+   |          ^^^^^^ is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = note: this finding has an auto-fix
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned repository reference
+  --> .pre-commit-config.yaml:21:10
+   |
+20 |   - repo: https://github.com/igorshubovych/markdownlint-cli
+   |           ------------------------------------------------- this pre-commit hook
+21 |     rev: v0.39.0
+   |          ^^^^^^^ is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = note: this finding has an auto-fix
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned repository reference
+  --> .pre-commit-config.yaml:25:10
+   |
+24 |   - repo: https://github.com/adrienverge/yamllint
+   |           --------------------------------------- this pre-commit hook
+25 |     rev: v1.35.1
+   |          ^^^^^^^ is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = note: this finding has an auto-fix
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+3 findings: 0 informational, 0 low, 0 medium, 3 high

@@ -151,51 +151,51 @@ info[template-injection]: code injection via template expansion
     = note: audit confidence → Low
     = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/ci.yml:16:15
    |
 16 |         uses: actions/checkout@v2
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/ci.yml:21:15
    |
 21 |         uses: actions-rs/toolchain@v1
-   |               ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/ci.yml:70:15
    |
 70 |         uses: actions/checkout@v2
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/ci.yml:75:15
    |
 75 |         uses: actions-rs/toolchain@v1
-   |               ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/ci.yml:91:15
    |
 91 |         uses: actions/checkout@v2
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
@@ -205,7 +205,7 @@ warning[archived-uses]: action or reusable workflow from archived repository
   --> .github/workflows/ci.yml:21:15
    |
 20 |       - name: Install Rust toolchain
-   |         ---------------------------- this step
+   |         ---- this step
 21 |         uses: actions-rs/toolchain@v1
    |               ^^^^^^^^^^^^^^^^^^^^ repository is archived
    |
@@ -216,7 +216,7 @@ warning[archived-uses]: action or reusable workflow from archived repository
   --> .github/workflows/ci.yml:75:15
    |
 74 |       - name: Install Rust toolchain
-   |         ---------------------------- this step
+   |         ---- this step
 75 |         uses: actions-rs/toolchain@v1
    |               ^^^^^^^^^^^^^^^^^^^^ repository is archived
    |
@@ -253,51 +253,51 @@ warning[excessive-permissions]: overly broad permissions
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/publish.yml:18:15
    |
 18 |         uses: actions/checkout@v7
-   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/publish.yml:24:15
    |
 24 |         uses: actions-rs/toolchain@v1
-   |               ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/publish.yml:31:15
    |
 31 |         uses: actions-rs/install@v0.1
-   |               ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/publish.yml:37:15
    |
 37 |         uses: actions/setup-node@v2
-   |               ^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
-error[unpinned-uses]: unpinned action reference
+error[unpinned-uses]: unpinned repository reference
   --> .github/workflows/publish.yml:41:15
    |
 41 |       - uses: rust-lang/crates-io-auth-action@v1
-   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
    = note: this finding has an auto-fix
@@ -316,7 +316,7 @@ warning[archived-uses]: action or reusable workflow from archived repository
   --> .github/workflows/publish.yml:24:15
    |
 23 |       - name: Install Rust toolchain
-   |         ---------------------------- this step
+   |         ---- this step
 24 |         uses: actions-rs/toolchain@v1
    |               ^^^^^^^^^^^^^^^^^^^^ repository is archived
    |
@@ -327,7 +327,7 @@ warning[archived-uses]: action or reusable workflow from archived repository
   --> .github/workflows/publish.yml:31:15
    |
 30 |       - name: Install cargo-workspaces
-   |         ------------------------------ this step
+   |         ---- this step
 31 |         uses: actions-rs/install@v0.1
    |               ^^^^^^^^^^^^^^^^^^ repository is archived
    |
@@ -337,8 +337,8 @@ warning[archived-uses]: action or reusable workflow from archived repository
 help[adhoc-packages]: ad-hoc installation of packages
   --> .github/workflows/publish.yml:64:11
    |
-47 |         run: |
-   |         --- this step
+43 |       - name: Release
+   |         ---- this step
 ...
 64 |           npm install -g auto-changelog@2.2.1
    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ installs a package outside of a lockfile
