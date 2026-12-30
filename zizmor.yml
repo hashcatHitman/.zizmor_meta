@@ -2,6 +2,8 @@
 #
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 
+# yaml-language-server: $schema=https://raw.githubusercontent.com/zizmorcore/zizmor/refs/tags/v1.34.0/support/zizmor.schema.json
+
 rules:
   adhoc-packages:
     disable: false
