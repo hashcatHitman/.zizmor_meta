@@ -19,9 +19,9 @@ warning[artipacked]: credential persistence through GitHub Actions artifacts
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[artipacked]: credential persistence through GitHub Actions artifacts
-  --> .github/workflows/main.yml:37:9
+  --> .github/workflows/main.yml:74:9
    |
-37 |       - uses: actions/checkout@v4
+74 |       - uses: actions/checkout@v4
    |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
    |
    = note: audit confidence → Low
@@ -29,19 +29,19 @@ warning[artipacked]: credential persistence through GitHub Actions artifacts
    = help: audit documentation → https://docs.zizmor.sh/audits/#artipacked
 
 warning[excessive-permissions]: overly broad permissions
-  --> .github/workflows/main.yml:1:1
-   |
- 1 | / name: CI
- 2 | | on:
- 3 | |   push:
- 4 | |     branches:
-...  |
-79 | |           NEEDS: ${{ toJson(needs) }}
-80 | |         run: jq --exit-status 'all(.result == "success" or .result == "skipped")' <<< "$NEEDS"
-   | |_______________________________________________________________________________________________^ default permissions used due to no permissions: block
-   |
-   = note: audit confidence → Medium
-   = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
+   --> .github/workflows/main.yml:1:1
+    |
+  1 | / name: CI
+  2 | | on:
+  3 | |   push:
+  4 | |     branches:
+...   |
+116 | |           NEEDS: ${{ toJson(needs) }}
+117 | |         run: jq --exit-status 'all(.result == "success" or .result == "skipped")' <<< "$NEEDS"
+    | |_______________________________________________________________________________________________^ default permissions used due to no permissions: block
+    |
+    = note: audit confidence → Medium
+    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
   --> .github/workflows/main.yml:17:3
@@ -68,25 +68,27 @@ warning[excessive-permissions]: overly broad permissions
 29 | |     runs-on: ubuntu-latest
 30 | |     steps:
 31 | |       - uses: actions/checkout@v4
-32 | |       - uses: crate-ci/typos@276087d9a4f06398b3e04825487805e2d7375888 # v1.52.2
-   | |                                                                               ^
-   | |                                                                               |
-   | |_______________________________________________________________________________this job
-   |                                                                                 default permissions used due to no permissions: block
+...  |
+68 | |         with:
+69 | |           config: ${{ runner.temp }}/typos.toml
+   | |                                               ^
+   | |                                               |
+   | |_______________________________________________this job
+   |                                                 default permissions used due to no permissions: block
    |
    = note: audit confidence → Medium
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-  --> .github/workflows/main.yml:34:3
+  --> .github/workflows/main.yml:71:3
    |
-34 | /   build:
-35 | |     runs-on: ubuntu-latest
-36 | |     steps:
-37 | |       - uses: actions/checkout@v4
+71 | /   build:
+72 | |     runs-on: ubuntu-latest
+73 | |     steps:
+74 | |       - uses: actions/checkout@v4
 ...  |
-54 | |         with:
-55 | |           path: public
+91 | |         with:
+92 | |           path: public
    | |                      ^
    | |                      |
    | |______________________this job
@@ -96,36 +98,36 @@ warning[excessive-permissions]: overly broad permissions
    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 warning[excessive-permissions]: overly broad permissions
-  --> .github/workflows/main.yml:72:3
-   |
-72 | /   conclusion:
-73 | |     name: CI
-74 | |     needs: [goals, spelling, build, deploy]
-75 | |     if: ${{ !cancelled() }}
-...  |
-79 | |           NEEDS: ${{ toJson(needs) }}
-80 | |         run: jq --exit-status 'all(.result == "success" or .result == "skipped")' <<< "$NEEDS"
-   | |                                                                                               ^
-   | |                                                                                               |
-   | |_______________________________________________________________________________________________this job
-   |                                                                                                 default permissions used due to no permissions: block
-   |
-   = note: audit confidence → Medium
-   = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
+   --> .github/workflows/main.yml:109:3
+    |
+109 | /   conclusion:
+110 | |     name: CI
+111 | |     needs: [goals, spelling, build, deploy]
+112 | |     if: ${{ !cancelled() }}
+...   |
+116 | |           NEEDS: ${{ toJson(needs) }}
+117 | |         run: jq --exit-status 'all(.result == "success" or .result == "skipped")' <<< "$NEEDS"
+    | |                                                                                               ^
+    | |                                                                                               |
+    | |_______________________________________________________________________________________________this job
+    |                                                                                                 default permissions used due to no permissions: block
+    |
+    = note: audit confidence → Medium
+    = help: audit documentation → https://docs.zizmor.sh/audits/#excessive-permissions
 
 help[template-injection]: code injection via template expansion
-  --> .github/workflows/main.yml:51:49
+  --> .github/workflows/main.yml:88:49
    |
-51 |       - run: zola build --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+88 |       - run: zola build --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
    |         --- this run block                      ^^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
    |
    = note: audit confidence → High
    = help: audit documentation → https://docs.zizmor.sh/audits/#template-injection
 
 error[template-injection]: code injection via template expansion
-  --> .github/workflows/main.yml:51:90
+  --> .github/workflows/main.yml:88:90
    |
-51 |       - run: zola build --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+88 |       - run: zola build --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
    |         --- this run block                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code
    |
    = note: audit confidence → High
@@ -163,9 +165,9 @@ error[unpinned-uses]: unpinned action reference
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/main.yml:37:15
+  --> .github/workflows/main.yml:74:15
    |
-37 |       - uses: actions/checkout@v4
+74 |       - uses: actions/checkout@v4
    |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
@@ -173,9 +175,9 @@ error[unpinned-uses]: unpinned action reference
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/main.yml:38:15
+  --> .github/workflows/main.yml:75:15
    |
-38 |       - uses: Swatinem/rust-cache@v2
+75 |       - uses: Swatinem/rust-cache@v2
    |               ^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
@@ -183,9 +185,9 @@ error[unpinned-uses]: unpinned action reference
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/main.yml:53:15
+  --> .github/workflows/main.yml:90:15
    |
-53 |       - uses: actions/upload-pages-artifact@v3
+90 |       - uses: actions/upload-pages-artifact@v3
    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
    |
    = note: audit confidence → High
@@ -193,21 +195,21 @@ error[unpinned-uses]: unpinned action reference
    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 error[unpinned-uses]: unpinned action reference
-  --> .github/workflows/main.yml:69:15
-   |
-69 |         uses: actions/deploy-pages@v4
-   |               ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
-   |
-   = note: audit confidence → High
-   = note: this finding has an auto-fix
-   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+   --> .github/workflows/main.yml:106:15
+    |
+106 |         uses: actions/deploy-pages@v4
+    |               ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |
+    = note: audit confidence → High
+    = note: this finding has an auto-fix
+    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
 
 help[undocumented-permissions]: permissions without explanatory comments
-  --> .github/workflows/main.yml:61:7
+  --> .github/workflows/main.yml:98:7
    |
-61 |       pages: write
+98 |       pages: write
    |       ^^^^^^^^^^^^ needs an explanatory comment
-62 |       id-token: write
+99 |       id-token: write
    |       ^^^^^^^^^^^^^^^ needs an explanatory comment
    |
    = note: audit confidence → High
