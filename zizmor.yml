@@ -17,6 +17,8 @@ rules:
     disable: false
   concurrency-limits:
     disable: true
+  dangerous-checkout:
+    disable: false
   dangerous-triggers:
     disable: false
   dependabot-cooldown:
@@ -82,8 +84,6 @@ rules:
         "*": hash-pin
   unredacted-secrets:
     disable: false
-  unsafe-checkout:
-    disable: false
   unsound-condition:
     disable: false
   unsound-contains:
@@ -91,4 +91,6 @@ rules:
   unsound-ternary:
     disable: false
   use-trusted-publishing:
+    disable: false
+  weak-keygen:
     disable: false
